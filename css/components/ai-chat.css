@@ -205,10 +205,6 @@ html.menu-open .ai-chat-button {
   @apply bg-surface-2 border-r-[2px] border-acid rounded-sm py-2 px-4;
 }
 
-.ai-chat-message.mine .ai-chat-message-wrapper {
-  @apply max-w-[85%];
-}
-
 .ai-chat-message-wrapper {
   @apply flex flex-col max-w-[85%];
 }
