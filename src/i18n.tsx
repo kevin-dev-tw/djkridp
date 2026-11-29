@@ -197,6 +197,11 @@ interface LangContextValue {
 
 function getInitialLang(): Lang {
   try {
+    const param = new URLSearchParams(window.location.search).get('lang');
+    if (param === 'de' || param === 'en') {
+      try { localStorage.setItem(LANG_KEY, param); } catch {}
+      return param;
+    }
     const stored = localStorage.getItem(LANG_KEY);
     return (SUPPORTED as readonly string[]).includes(stored ?? '') ? (stored as Lang) : 'de';
   } catch {
@@ -224,6 +229,11 @@ export function LangProvider({ children }: { children: ReactNode }) {
     document.title = I18N[next]['meta.title'] || I18N.de['meta.title'];
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', I18N[next]['meta.description'] as string);
+    const pageUrl = `https://djkridp.vercel.app/?lang=${next}`;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', pageUrl);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', next === 'de' ? 'de_DE' : 'en_US');
+    try { history.replaceState(null, '', `?lang=${next}${window.location.hash}`); } catch {}
     // Vanilla-Module (strands.js etc.) hören weiterhin auf das Event
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: next } }));
     if (window.smoother && typeof ScrollTrigger !== 'undefined' && typeof ScrollTrigger.refresh === 'function') {

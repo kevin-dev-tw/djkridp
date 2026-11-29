@@ -9,7 +9,15 @@
     <meta name="author" content="DJKridP">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://djkridp.vercel.app/">
+    <link rel="alternate" hreflang="de" href="https://djkridp.vercel.app/?lang=de">
+    <link rel="alternate" hreflang="en" href="https://djkridp.vercel.app/?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://djkridp.vercel.app/">
     <meta name="google-site-verification" content="ikA4eMUhLTjnxBSzCa1RpgmEg5SL_scysFac4hD4b-k" />
+    <meta name="geo.region" content="DE-NI">
+    <meta name="geo.placename" content="Osnabrück">
+    <link rel="me" href="https://www.twitch.tv/djkridp">
+    <link rel="me" href="https://www.instagram.com/dj_krid_p">
+    <link rel="me" href="https://open.spotify.com/artist/22Mjn2JlrMAPgUEqozf4Re">
 
     <!-- Open-Graph-Meta-Tags (Facebook) -->
     <meta property="og:type" content="website">
@@ -17,7 +25,11 @@
     <meta property="og:title" content="DJKridP | Multi-Genre DJ from Osnabrück">
     <meta property="og:description" content="Multi-Genre DJ und ehemaliges Mitglied von Future Breeze aus Osnabrück. Live Sets, Releases, Playlists und Tourdaten.">
     <meta property="og:image" content="https://djkridp.vercel.app/images/offline.jpg">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="1080">
+    <meta property="og:image:alt" content="DJKridP Twitch stream offline preview">
     <meta property="og:locale" content="de_DE">
+    <meta property="og:locale:alternate" content="en_US">
     <meta property="og:site_name" content="DJKridP">
 
     <!-- Twitter-Card-Meta-Tags -->
@@ -26,6 +38,7 @@
     <meta name="twitter:title" content="DJKridP | Multi-Genre DJ from Osnabrück">
     <meta name="twitter:description" content="Multi-Genre DJ und ehemaliges Mitglied von Future Breeze aus Osnabrück. Live Sets, Releases, Playlists und Tourdaten.">
     <meta name="twitter:image" content="https://djkridp.vercel.app/images/offline.jpg">
+    <meta name="twitter:image:alt" content="DJKridP Twitch stream offline preview">
 
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
@@ -36,7 +49,8 @@
     <link rel="manifest" href="images/site.webmanifest">
 
     <!-- PWA Meta-Tags -->
-    <meta name="theme-color" content="#0A0A0B">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0B">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F3EA">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="DJKridP">
@@ -53,10 +67,17 @@
                 if (s === 'light' || s === 'dark') {
                     document.documentElement.setAttribute('data-theme', s);
                 }
-                var lang = localStorage.getItem('djkridp_lang');
-                if (lang === 'de' || lang === 'en') {
-                    document.documentElement.lang = lang;
-                }
+                var lang = new URLSearchParams(window.location.search).get('lang');
+                if (lang !== 'de' && lang !== 'en') lang = localStorage.getItem('djkridp_lang');
+                if (lang !== 'de' && lang !== 'en') lang = 'de';
+                document.documentElement.lang = lang;
+                var pageUrl = 'https://djkridp.vercel.app/?lang=' + lang;
+                var canonical = document.querySelector('link[rel="canonical"]');
+                if (canonical) canonical.setAttribute('href', pageUrl);
+                var ogUrl = document.querySelector('meta[property="og:url"]');
+                if (ogUrl) ogUrl.setAttribute('content', pageUrl);
+                var ogLocale = document.querySelector('meta[property="og:locale"]');
+                if (ogLocale) ogLocale.setAttribute('content', lang === 'de' ? 'de_DE' : 'en_US');
             } catch (e) {}
         })();
         if ('serviceWorker' in navigator) {
@@ -67,6 +88,9 @@
         }
     </script>
     <link rel="preconnect" href="https://decapi.me" crossorigin>
+    <link rel="preconnect" href="https://player.twitch.tv" crossorigin>
+    <link rel="dns-prefetch" href="https://open.spotify.com">
+    <link rel="dns-prefetch" href="https://w.soundcloud.com">
     <link rel="preload" as="font" href="fonts/archivo-black-latin.woff2" type="font/woff2" crossorigin fetchpriority="high">
     <link rel="preload" as="font" href="fonts/hanken-grotesk-latin.woff2" type="font/woff2" crossorigin>
     <!-- Schema.org JSON-LD-strukturierte Daten -->
@@ -82,6 +106,8 @@
           "url": "https://djkridp.vercel.app/",
           "image": "https://djkridp.vercel.app/images/Foto_539.jpg",
           "jobTitle": "Multi-Genre DJ",
+          "nationality": "German",
+          "knowsAbout": ["DJing", "Electronic music", "Techno", "Trance", "House", "Live performance"],
           "description": "Multi-Genre DJ und ehemaliges Mitglied von Future Breeze aus Osnabrück, Deutschland.",
           "homeLocation": {
             "@type": "Place",
@@ -101,7 +127,7 @@
           "url": "https://djkridp.vercel.app/",
           "name": "DJKridP",
           "description": "Offizielle Website von DJKridP – Multi-Genre DJ aus Osnabrück",
-          "inLanguage": "de",
+          "inLanguage": ["de", "en"],
           "publisher": {
             "@id": "https://djkridp.vercel.app/#person"
           }
