@@ -76,7 +76,7 @@ export function initScenes(root: HTMLElement) {
       const chars = title.querySelectorAll('.char');
       if (!chars.length) return;
       gsap.set(chars, { yPercent: 120 });
-      gsap.to(chars, {
+      const tween = gsap.to(chars, {
         yPercent: 0,
         duration: 0.55,
         stagger: 0.035,
@@ -87,6 +87,8 @@ export function initScenes(root: HTMLElement) {
           toggleActions: 'play none none none'
         }
       });
+      // Bereits besuchte Titel bleiben sichtbar (Langwechsel baut Szenen neu auf)
+      if (tween.scrollTrigger && tween.scrollTrigger.progress > 0) tween.progress(1);
     });
 
     // 4. Setlist-Listen — ScrollTrigger.batch-Stapel-Reveal
@@ -98,13 +100,15 @@ export function initScenes(root: HTMLElement) {
       const items = gsap.utils.toArray<HTMLElement>(sel);
       if (!items.length) return;
       gsap.set(items, { opacity: 0, y: 14 });
-      ScrollTrigger.batch(items, {
+      const sts = ScrollTrigger.batch(items, {
         start: 'top 88%',
         onEnter: batch => gsap.to(batch, {
           opacity: 1, y: 0, duration: 0.6, stagger: 0.05,
           ease: 'power3.out'
         })
       });
+      // Schon passierte Eintraege direkt im Endzustand halten (Langwechsel-Rebuild)
+      sts.forEach(st => { if (st.progress > 0) gsap.set(st.trigger, { opacity: 1, y: 0 }); });
     });
 
     // 4.4 Tours-Karten — Fade-Reveal + GSAP-Pin-Stapelung
@@ -114,13 +118,14 @@ export function initScenes(root: HTMLElement) {
     const tourCards = gsap.utils.toArray<HTMLElement>('#tours .tour-card');
     if (tourCards.length) {
       gsap.set(tourCards, { opacity: 0 });
-      ScrollTrigger.batch(tourCards, {
+      const tourSts = ScrollTrigger.batch(tourCards, {
         start: 'top 92%',
         onEnter: batch => gsap.to(batch, {
           opacity: 1, duration: 0.6, stagger: 0.08,
           ease: 'power3.out'
         })
       });
+      tourSts.forEach(st => { if (st.progress > 0) gsap.set(st.trigger, { opacity: 1 }); });
 
       if (window.smoother && tourStack) {
         // Pin-Tops aus dem CSS-sticky-Wert auslesen, dann top/position neutralisieren,
