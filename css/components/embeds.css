@@ -1,7 +1,8 @@
-/* Media-Embeds (SoundCloud & Twitch — Acid-Frames in voller Breite) */
+/* Media-Embeds (SoundCloud & Twitch & YouTube — Acid-Frames in voller Breite) */
 .soundcloud-embed-container,
 .twitch-embed-container,
-.spotify-embed-container {
+.spotify-embed-container,
+.youtube-embed-container {
   @apply w-full mt-16 mx-auto mb-0 p-8 border border-glass rounded-lg;
   background: var(--surface-container);
 }
@@ -10,7 +11,8 @@
 
 .soundcloud-title,
 .twitch-embed-container h2,
-.spotify-embed-container h2 {
+.spotify-embed-container h2,
+.youtube-embed-container h2 {
   @apply mt-0 mr-0 mb-6 ml-0 pb-4 border-b border-glass font-mono text-xs font-medium tracking-[0.1em] uppercase text-muted text-left;
   text-wrap: balance;
 }
@@ -165,7 +167,8 @@ html[data-theme="dark"] .twitch-live-orb.is-live {
 
   .soundcloud-embed-container,
   .twitch-embed-container,
-  .spotify-embed-container {
+  .spotify-embed-container,
+  .youtube-embed-container {
   @apply p-4;
 }
 }

@@ -16,11 +16,12 @@ export default function Works() {
   const [playerLoaded, setPlayerLoaded] = useState(false);
   const spotifyRef = useRef<HTMLIFrameElement>(null);
   const soundcloudRef = useRef<HTMLIFrameElement>(null);
+  const youtubeRef = useRef<HTMLIFrameElement>(null);
   const liveIframeRef = useRef<HTMLIFrameElement>(null);
 
   // Lazy-Embeds: erst bei Annäherung an den Viewport laden
   useEffect(() => {
-    const iframes = [spotifyRef.current, soundcloudRef.current].filter((f): f is HTMLIFrameElement => !!f);
+    const iframes = [spotifyRef.current, soundcloudRef.current, youtubeRef.current].filter((f): f is HTMLIFrameElement => !!f);
     if (!('IntersectionObserver' in window)) {
       iframes.forEach(f => { if (f.dataset.src) f.src = f.dataset.src; });
       return;
@@ -103,6 +104,16 @@ export default function Works() {
           <div className="soundcloud-credits">
             <a href="https://soundcloud.com/wlt-records" title="We Love Trance Records" target="_blank" rel="noopener noreferrer">We Love Trance Records</a> · <a href="https://soundcloud.com/wlt-records/sets/mind-soul-417101974" title="Mind & Soul" target="_blank" rel="noopener noreferrer">Mind &amp; Soul</a>
           </div>
+        </div>
+
+        <div className="youtube-embed-container" id="interview">
+          <h2>{t('yt.title')}</h2>
+          <iframe ref={youtubeRef} className="lazy-embed" title="YouTube: DJ Krid-P Interview (noz.de)"
+                  style={{ width: '100%', height: 'auto', aspectRatio: '16/9' }}
+                  width="100%" height="450" frameBorder="0" allowFullScreen
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin" loading="lazy"
+                  data-src="https://www.youtube.com/embed/szBYnHvYUxY" />
         </div>
 
         <div className="twitch-embed-container" id="live">

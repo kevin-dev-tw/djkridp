@@ -158,7 +158,7 @@ export function initScenes(root: HTMLElement) {
     if (aboutImg) gsap.set(aboutImg, { clipPath: 'inset(0% 0% 0% 0%)' });
 
     // 5. Media-Embeds — Parallax-Drift (Scrub)
-    root.querySelectorAll<HTMLElement>('.spotify-embed-container, .soundcloud-embed-container, .twitch-embed-container')
+    root.querySelectorAll<HTMLElement>('.spotify-embed-container, .soundcloud-embed-container, .youtube-embed-container, .twitch-embed-container')
       .forEach(el => {
         gsap.fromTo(el, { y: 50 }, {
           y: -50, ease: 'none',

@@ -172,7 +172,8 @@
 
   .soundcloud-embed-container,
   .twitch-embed-container,
-  .spotify-embed-container {
+  .spotify-embed-container,
+  .youtube-embed-container {
   @apply p-2 mt-12;
 }
 }

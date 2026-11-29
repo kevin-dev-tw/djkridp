@@ -9,6 +9,7 @@ const SELECTOR = [
   '.contact-group',
   '.spotify-embed-container',
   '.soundcloud-embed-container',
+  '.youtube-embed-container',
   '.twitch-embed-container',
   '.about-visual',
   '.footer-wordmark'
