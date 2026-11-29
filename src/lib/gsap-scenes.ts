@@ -51,6 +51,8 @@ export function initScenes(root: HTMLElement) {
       heroTitle.style.opacity = '1';
       const heroChars = heroTitle.querySelectorAll('.char');
       if (heroChars.length) {
+        // wie unten: Pixel-y-Rest aus ctx.revert() entfernen
+        gsap.set(heroChars, { clearProps: 'transform' });
         gsap.fromTo(heroChars, { yPercent: 120 }, {
           yPercent: 0,
           duration: 0.65,
@@ -75,8 +77,13 @@ export function initScenes(root: HTMLElement) {
       title.style.opacity = '1';
       const chars = title.querySelectorAll('.char');
       if (!chars.length) return;
+      // ctx.revert() beim Langwechsel backt yPercent in einen Pixel-y-Rest
+      // (122.887px) — yPercent-Sets loeschen ihn nicht, also erst raeumen
+      gsap.set(chars, { clearProps: 'transform' });
+      // Schon ueberscrollte Titel direkt sichtbar lassen (kein Re-Animieren)
+      if (title.getBoundingClientRect().top < window.innerHeight * 0.88) return;
       gsap.set(chars, { yPercent: 120 });
-      const tween = gsap.to(chars, {
+      gsap.to(chars, {
         yPercent: 0,
         duration: 0.55,
         stagger: 0.035,
@@ -87,8 +94,6 @@ export function initScenes(root: HTMLElement) {
           toggleActions: 'play none none none'
         }
       });
-      // Bereits besuchte Titel bleiben sichtbar (Langwechsel baut Szenen neu auf)
-      if (tween.scrollTrigger && tween.scrollTrigger.progress > 0) tween.progress(1);
     });
 
     // 4. Setlist-Listen — ScrollTrigger.batch-Stapel-Reveal
@@ -108,7 +113,7 @@ export function initScenes(root: HTMLElement) {
         })
       });
       // Schon passierte Eintraege direkt im Endzustand halten (Langwechsel-Rebuild)
-      sts.forEach(st => { if (st.progress > 0) gsap.set(st.trigger, { opacity: 1, y: 0 }); });
+      sts.forEach(st => { if (st.trigger && st.progress > 0) gsap.set(st.trigger, { opacity: 1, y: 0 }); });
     });
 
     // 4.4 Tours-Karten — Fade-Reveal + GSAP-Pin-Stapelung
@@ -125,7 +130,7 @@ export function initScenes(root: HTMLElement) {
           ease: 'power3.out'
         })
       });
-      tourSts.forEach(st => { if (st.progress > 0) gsap.set(st.trigger, { opacity: 1 }); });
+      tourSts.forEach(st => { if (st.trigger && st.progress > 0) gsap.set(st.trigger, { opacity: 1 }); });
 
       if (window.smoother && tourStack) {
         // Pin-Tops aus dem CSS-sticky-Wert auslesen, dann top/position neutralisieren,
