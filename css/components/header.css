@@ -4,9 +4,9 @@
 }
 
 .header::after {
-  @apply absolute left-0 w-full h-[1px];
+  @apply absolute left-0 w-full h-[2px];
   content: "";
-  bottom: -1px;
+  top: 0;
   background: var(--color-acid);
   transform: scaleX(var(--scroll-progress, 0));
   transform-origin: left;
