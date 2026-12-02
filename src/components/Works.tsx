@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import SectionTitle from './SectionTitle';
-import { useLang } from '../i18n';
+import { useLang, type TranslationKey } from '../i18n';
 
 const WORK_ROWS = [
   { num: '01', h: 'work1.h', p: 'work1.p' },
@@ -8,20 +8,40 @@ const WORK_ROWS = [
   { num: '03', h: 'work3.h', p: 'work3.p' },
 ] as const;
 
+const YOUTUBE_EMBEDS: readonly {
+  id: string;
+  titleKey: TranslationKey;
+  iframeTitle: string;
+  src: string;
+}[] = [
+  {
+    id: 'interview',
+    titleKey: 'yt.title',
+    iframeTitle: 'YouTube: DJ Krid-P Interview (noz.de)',
+    src: 'https://www.youtube.com/embed/szBYnHvYUxY',
+  },
+  {
+    id: 'video-peter-wackel',
+    titleKey: 'yt2.title',
+    iframeTitle: 'YouTube: DJ Krid P – Peter Wackel',
+    src: 'https://www.youtube.com/embed/i0Gzhd-E_rs?start=34',
+  },
+];
+
 const TWITCH_CHANNEL = 'djkridp';
 
 export default function Works() {
-  const { lang, t } = useLang();
+  const { t } = useLang();
   const [isLive, setIsLive] = useState(false);
   const [playerLoaded, setPlayerLoaded] = useState(false);
   const spotifyRef = useRef<HTMLIFrameElement>(null);
   const soundcloudRef = useRef<HTMLIFrameElement>(null);
-  const youtubeRef = useRef<HTMLIFrameElement>(null);
+  const youtubeRefs = useRef<(HTMLIFrameElement | null)[]>([]);
   const liveIframeRef = useRef<HTMLIFrameElement>(null);
 
   // Lazy-Embeds: erst bei Annäherung an den Viewport laden
   useEffect(() => {
-    const iframes = [spotifyRef.current, soundcloudRef.current, youtubeRef.current].filter((f): f is HTMLIFrameElement => !!f);
+    const iframes = [spotifyRef.current, soundcloudRef.current, ...youtubeRefs.current].filter((f): f is HTMLIFrameElement => !!f);
     if (!('IntersectionObserver' in window)) {
       iframes.forEach(f => { if (f.dataset.src) f.src = f.dataset.src; });
       return;
@@ -106,15 +126,25 @@ export default function Works() {
           </div>
         </div>
 
-        <div className="youtube-embed-container" id="interview">
-          <h2>{t('yt.title')}</h2>
-          <iframe ref={youtubeRef} className="lazy-embed" title="YouTube: DJ Krid-P Interview (noz.de)"
-                  style={{ width: '100%', height: 'auto', aspectRatio: '16/9' }}
-                  width="100%" height="450" frameBorder="0" allowFullScreen
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin" loading="lazy"
-                  data-src="https://www.youtube.com/embed/szBYnHvYUxY" />
-        </div>
+        {YOUTUBE_EMBEDS.map((video, index) => (
+          <div className="youtube-embed-container" id={video.id} key={video.id}>
+            <h2>{t(video.titleKey)}</h2>
+            <iframe
+              ref={el => { youtubeRefs.current[index] = el; }}
+              className="lazy-embed"
+              title={video.iframeTitle}
+              style={{ width: '100%', height: 'auto', aspectRatio: '16/9' }}
+              width="100%"
+              height="450"
+              frameBorder="0"
+              allowFullScreen
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              loading="lazy"
+              data-src={video.src}
+            />
+          </div>
+        ))}
 
         <div className="twitch-embed-container" id="live">
           <h2 className="twitch-embed-head">
