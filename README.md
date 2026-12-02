@@ -19,10 +19,11 @@ DJKridP 的官方網站 — 單頁海報式設計（Acid Poster），展示其�
 - 淺色 / 深色主題切換（Sky Toggle，跟隨系統 + localStorage 記憶）
 - Twitch 直播行程表：由 Twitch Helix API 即時取得（`/api/twitch-schedule`），無資料時整個區塊隱藏
 - Twitch 直播狀態指示（DecAPI 輪詢）
-- AI 聊天助理（`/api/chat`，由 Groq 驅動，SSE 串流、保留對話上下文）
-- Spotify / SoundCloud / Twitch 播放器嵌入（lazy-load）
+- AI 聊天助理（`/api/chat`，由 Groq 驅動，SSE 串流、保留對話上下文，並即時讀取 Twitch 直播排程）
+- Spotify / SoundCloud / Twitch 播放器嵌入（lazy-load）與 YouTube 雙影片（點擊載入縮圖 Facade）
+- 自訂雙語／雙主題 404 頁（`public/404.html`）
 - Service Worker 離線快取（只快取靜態資源，不快取 API）
-- `sitemap.xml` + `robots.txt` + `llms.txt`
+- `sitemap.xml` + `robots.txt` + `llms.txt` + Schema.org JSON-LD（`Person`、`WebSite`、`MusicAlbum`、`VideoObject`）
 
 ## 頁面結構
 
@@ -36,11 +37,12 @@ DJKridP 的官方網站 — 單頁海報式設計（Acid Poster），展示其�
 
 ## 設計規範
 
-設計系統定義於 `DESIGN.md`（Acid Poster — 已鎖定）：
-- 唯一強調色：Hazard Amber `#FFB13D`
+設計系統定義於 `DESIGN.md`（Acid Poster / Soft-Rave 圓角系統）：
+- 強調色：深色模式 Hazard Amber `#FFB13D` / 淺色模式（Riso Light）`#FF4D00`
 - 字體：Archivo Black（標題）/ Hanken Grotesk（內文）/ JetBrains Mono（中繼資料）
 - 三套字體皆以 woff2 本地託管於 `public/fonts/`（不呼叫 Google Fonts CDN）
-- 禁止：漸層、圓角膠囊、玻璃擬態、陰影光暈、純黑白、3D/WebGL（orb 特效除外）
+- 圓角 token 定義於 `css/variables.css`：`sm: 12px`、`md: 20px`、`lg: 28px`、`pill: 999px`（聊天快捷鈕、按鈕與單層膠囊輸入框採用固定 `28px` 或 `999px` 圓角）
+- 禁止：漸層、玻璃擬態、陰影光暈、純黑白（`#000` / `#FFF`）
 - 動畫僅限 `transform` 與 `opacity`，並提供 `prefers-reduced-motion` 降級
 
 **CSS 工作流程**：樣式唯一來源是 `css/` 目錄（`variables`、`global`、`components`、`responsive`、`footer`、`tailwind`），由 `src/main.tsx` 透過 `css/index.css` 匯入並經 Vite 打包。直接修改 `css/` 內的檔案即可。

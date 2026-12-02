@@ -12,19 +12,28 @@ const YOUTUBE_EMBEDS: readonly {
   id: string;
   titleKey: TranslationKey;
   iframeTitle: string;
-  src: string;
+  thumbnail: string;
+  thumbWidth: number;
+  thumbHeight: number;
+  embedSrc: string;
 }[] = [
   {
     id: 'interview',
     titleKey: 'yt.title',
     iframeTitle: 'YouTube: DJ Krid-P Interview (noz.de)',
-    src: 'https://www.youtube.com/embed/szBYnHvYUxY',
+    thumbnail: 'https://i.ytimg.com/vi/szBYnHvYUxY/maxresdefault.jpg',
+    thumbWidth: 1280,
+    thumbHeight: 720,
+    embedSrc: 'https://www.youtube.com/embed/szBYnHvYUxY?autoplay=1',
   },
   {
     id: 'video-peter-wackel',
     titleKey: 'yt2.title',
     iframeTitle: 'YouTube: DJ Krid P – Peter Wackel',
-    src: 'https://www.youtube.com/embed/i0Gzhd-E_rs?start=34',
+    thumbnail: 'https://i.ytimg.com/vi/i0Gzhd-E_rs/hqdefault.jpg',
+    thumbWidth: 480,
+    thumbHeight: 360,
+    embedSrc: 'https://www.youtube.com/embed/i0Gzhd-E_rs?start=34&autoplay=1',
   },
 ];
 
@@ -34,14 +43,14 @@ export default function Works() {
   const { t } = useLang();
   const [isLive, setIsLive] = useState(false);
   const [playerLoaded, setPlayerLoaded] = useState(false);
+  const [loadedVideos, setLoadedVideos] = useState<Record<string, boolean>>({});
   const spotifyRef = useRef<HTMLIFrameElement>(null);
   const soundcloudRef = useRef<HTMLIFrameElement>(null);
-  const youtubeRefs = useRef<(HTMLIFrameElement | null)[]>([]);
   const liveIframeRef = useRef<HTMLIFrameElement>(null);
 
   // Lazy-Embeds: erst bei Annäherung an den Viewport laden
   useEffect(() => {
-    const iframes = [spotifyRef.current, soundcloudRef.current, ...youtubeRefs.current].filter((f): f is HTMLIFrameElement => !!f);
+    const iframes = [spotifyRef.current, soundcloudRef.current].filter((f): f is HTMLIFrameElement => !!f);
     if (!('IntersectionObserver' in window)) {
       iframes.forEach(f => { if (f.dataset.src) f.src = f.dataset.src; });
       return;
@@ -126,23 +135,43 @@ export default function Works() {
           </div>
         </div>
 
-        {YOUTUBE_EMBEDS.map((video, index) => (
+        {YOUTUBE_EMBEDS.map(video => (
           <div className="youtube-embed-container" id={video.id} key={video.id}>
             <h2>{t(video.titleKey)}</h2>
-            <iframe
-              ref={el => { youtubeRefs.current[index] = el; }}
-              className="lazy-embed"
-              title={video.iframeTitle}
-              style={{ width: '100%', height: 'auto', aspectRatio: '16/9' }}
-              width="100%"
-              height="450"
-              frameBorder="0"
-              allowFullScreen
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              loading="lazy"
-              data-src={video.src}
-            />
+            {loadedVideos[video.id] ? (
+              <iframe
+                title={video.iframeTitle}
+                style={{ width: '100%', height: 'auto', aspectRatio: '16/9' }}
+                width="100%"
+                height="450"
+                frameBorder="0"
+                allowFullScreen
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                src={video.embedSrc}
+              />
+            ) : (
+              <button
+                type="button"
+                className="yt-facade"
+                aria-label={`${t('yt.play')}: ${t(video.titleKey)}`}
+                onClick={() => setLoadedVideos(prev => ({ ...prev, [video.id]: true }))}
+              >
+                <img
+                  src={video.thumbnail}
+                  alt={video.iframeTitle}
+                  width={video.thumbWidth}
+                  height={video.thumbHeight}
+                  loading="lazy"
+                  className="yt-facade-thumb"
+                />
+                <span className="yt-facade-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </button>
+            )}
           </div>
         ))}
 

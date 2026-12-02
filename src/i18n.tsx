@@ -57,6 +57,7 @@ export const I18N = {
     'sp.title': 'Auf Spotify hören',
     'yt.title': 'Interview · noz.de',
     'yt2.title': 'DJ Krid P · Peter Wackel',
+    'yt.play': 'Video abspielen',
     'twitch.title': 'Live Streaming auf <a href="https://www.twitch.tv/djkridp" target="_blank" rel="noopener noreferrer" class="twitch-link">Twitch</a>',
     'twitch.imgAlt': 'DJKridP Twitch Stream Offline Vorschau',
     'twitch.live': 'LIVE',
@@ -149,6 +150,7 @@ export const I18N = {
     'sp.title': 'Listen on Spotify',
     'yt.title': 'Interview · noz.de',
     'yt2.title': 'DJ Krid P · Peter Wackel',
+    'yt.play': 'Play video',
     'twitch.title': 'Live streaming on <a href="https://www.twitch.tv/djkridp" target="_blank" rel="noopener noreferrer" class="twitch-link">Twitch</a>',
     'twitch.imgAlt': 'DJKridP Twitch stream offline preview',
     'twitch.live': 'LIVE',
@@ -215,6 +217,17 @@ function getInitialLang(): Lang {
 
 const LangContext = createContext<LangContextValue | null>(null);
 
+function syncHeadMeta(next: Lang) {
+  document.documentElement.lang = next;
+  document.title = I18N[next]['meta.title'] || I18N.de['meta.title'];
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', I18N[next]['meta.description']);
+  const pageUrl = `https://djkridp.vercel.app/?lang=${next}`;
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
+  document.querySelector('meta[property="og:url"]')?.setAttribute('content', pageUrl);
+  document.querySelector('meta[property="og:locale"]')?.setAttribute('content', next === 'de' ? 'de_DE' : 'en_US');
+}
+
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(getInitialLang);
 
@@ -229,14 +242,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
     setLangState(next);
     try { localStorage.setItem(LANG_KEY, next); } catch {}
     window.I18N_LANG = next;
-    document.documentElement.lang = next;
-    document.title = I18N[next]['meta.title'] || I18N.de['meta.title'];
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', I18N[next]['meta.description'] as string);
-    const pageUrl = `https://djkridp.vercel.app/?lang=${next}`;
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
-    document.querySelector('meta[property="og:url"]')?.setAttribute('content', pageUrl);
-    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', next === 'de' ? 'de_DE' : 'en_US');
+    syncHeadMeta(next);
     try { history.replaceState(null, '', `?lang=${next}${window.location.hash}`); } catch {}
     // Vanilla-Module (strands.js etc.) hören weiterhin auf das Event
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: next } }));
@@ -249,7 +255,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
     window.I18N = I18N as unknown as Record<string, Record<string, string>>;
     window.I18N_LANG = lang;
     window.t = (key: string) => (I18N[lang] as Record<string, string>)[key] ?? (I18N.de as Record<string, string>)[key] ?? key;
-    document.documentElement.lang = lang;
+    syncHeadMeta(lang);
   }, [lang]);
 
   return (

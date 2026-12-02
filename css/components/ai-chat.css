@@ -231,15 +231,11 @@ html.menu-open .ai-chat-button {
 
 
 .ai-chat-input-container {
-  @apply flex items-end gap-[8px] p-[12px] border-t border-line bg-midnight rounded-tl-none rounded-tr-none rounded-br-lg rounded-bl-lg;
+  @apply flex items-end gap-[8px] mx-[12px] mb-[12px] mt-0 p-[4px] bg-surface-low rounded-lg border border-line;
+  transition: border-color var(--transition-fast);
 }
 
-.ai-chat-input-wrapper {
-  @apply flex items-center gap-[8px] flex-1 bg-surface-low rounded-full p-[4px] border border-line;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.ai-chat-input-wrapper:focus-within {
+.ai-chat-input-container:focus-within {
   @apply border-acid;
 }
 
@@ -378,7 +374,7 @@ html.menu-open .ai-chat-button {
 }
 
 .ai-chat-input {
-  @apply flex-1 min-h-[36px] max-h-[180px] overflow-hidden py-[8px] px-[12px] rounded-sm text-[15px] leading-[1.35] text-onsurface bg-transparent align-middle;
+  @apply flex-1 min-w-0 min-h-[44px] max-h-[180px] overflow-hidden py-[11px] pl-[16px] pr-[6px] rounded-sm text-[15px] leading-[1.35] text-onsurface bg-transparent align-middle;
   field-sizing: content;
   resize: none;
   border: none;
@@ -471,11 +467,11 @@ html.menu-open .ai-chat-button {
 }
 
 .confirm-dialog-actions {
-  @apply p-4 border-t border-line;
+  @apply p-0 border-t border-line;
 }
 
 .confirm-dialog-segment {
-  @apply flex border border-line rounded-full overflow-hidden;
+  @apply flex;
 }
 
 .confirm-dialog-btn {
@@ -506,7 +502,11 @@ html.menu-open .ai-chat-button {
 
 .confirm-dialog-btn:focus-visible {
   outline: 2px solid var(--color-acid);
-  outline-offset: 2px;
+  outline-offset: -3px;
+}
+
+.confirm-dialog-confirm:focus-visible {
+  outline-color: var(--on-primary);
 }
 /* Mobil (<=768px): Chat-Fenster als Fullscreen-Ueberlagerung */
 @media (max-width: 768px) {
@@ -544,12 +544,12 @@ html.menu-open .ai-chat-button {
   }
 
   .ai-chat-input-container {
-    @apply p-4 rounded-none bg-midnight;
-    padding-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom));
+    @apply mx-4 mt-0 p-[4px] rounded-lg bg-surface-low;
+    margin-bottom: max(1rem, calc(var(--spacing-md) + env(safe-area-inset-bottom, 0px)));
   }
 
   .ai-chat-input {
-    @apply min-h-[44px] py-[10px] px-[14px];
+    @apply min-h-[44px] py-[11px] pl-[16px] pr-[6px];
   }
 
   .ai-chat-send {

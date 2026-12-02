@@ -7,7 +7,9 @@ const CLIENT_SECRET = process.env.TWITCH_CLIENT_SECRET;
 const CHANNEL = (process.env.TWITCH_CHANNEL || 'djkridp').toLowerCase();
 
 let tokenCache = { token: null, expiresAt: 0 };
+let scheduleCache = { data: null, expiresAt: 0 };
 const userIdCache = {};
+const SCHEDULE_TTL_MS = 5 * 60 * 1000;
 
 async function getAppToken() {
   const now = Date.now();
@@ -55,7 +57,46 @@ async function getBroadcasterId(login, token) {
   return user.id;
 }
 
-module.exports = async (req, res) => {
+/**
+ * Fetches and caches the upcoming Twitch stream schedule for the configured channel.
+ * Returns null if Twitch API credentials are not configured.
+ */
+async function fetchSchedule() {
+  if (!CLIENT_ID || !CLIENT_SECRET) return null;
+  const now = Date.now();
+  if (scheduleCache.data && scheduleCache.expiresAt > now) {
+    return scheduleCache.data;
+  }
+
+  const token = await getAppToken();
+  const broadcasterId = await getBroadcasterId(CHANNEL, token);
+  const data = await helix(`/schedule?broadcaster_id=${broadcasterId}&first=25`, token);
+
+  const segments = (data.data && data.data.segments || [])
+    .map(s => ({
+      id: s.id,
+      title: s.title || '',
+      start: s.start_time,
+      end: s.end_time,
+      category: s.category ? s.category.name : null,
+      recurring: !!s.is_recurring,
+      canceled: !!(s.canceled_until && new Date(s.canceled_until).getTime() > new Date(s.start_time).getTime())
+    }))
+    .filter(s => new Date(s.end).getTime() > now);
+
+  const result = {
+    channel: data.data ? data.data.broadcaster_login : CHANNEL,
+    vacation: data.data && data.data.vacation ? {
+      start: data.data.vacation.start_time,
+      end: data.data.vacation.end_time
+    } : null,
+    segments
+  };
+  scheduleCache = { data: result, expiresAt: now + SCHEDULE_TTL_MS };
+  return result;
+}
+
+const handler = async (req, res) => {
   if (req.method === 'OPTIONS') {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
@@ -73,35 +114,15 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const token = await getAppToken();
-    const broadcasterId = await getBroadcasterId(CHANNEL, token);
-    const data = await helix(`/schedule?broadcaster_id=${broadcasterId}&first=25`, token);
-
-    const now = Date.now();
-    const segments = (data.data && data.data.segments || [])
-      .map(s => ({
-        id: s.id,
-        title: s.title || '',
-        start: s.start_time,
-        end: s.end_time,
-        category: s.category ? s.category.name : null,
-        recurring: !!s.is_recurring,
-        canceled: !!(s.canceled_until && new Date(s.canceled_until).getTime() > new Date(s.start_time).getTime())
-      }))
-      .filter(s => new Date(s.end).getTime() > now);
-
+    const result = await fetchSchedule();
     res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
-    res.status(200).json({
-      channel: data.data ? data.data.broadcaster_login : CHANNEL,
-      vacation: data.data && data.data.vacation ? {
-        start: data.data.vacation.start_time,
-        end: data.data.vacation.end_time
-      } : null,
-      segments
-    });
+    res.status(200).json(result);
   } catch (err) {
     console.error('Twitch schedule error:', err.message);
     res.setHeader('Cache-Control', 'no-store');
     res.status(502).json({ error: 'twitch_api_error' });
   }
 };
+
+handler.fetchSchedule = fetchSchedule;
+module.exports = handler;

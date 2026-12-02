@@ -186,3 +186,44 @@ html[data-theme="dark"] .twitch-live-orb.is-live {
   border: 0;
 }
 
+/* YouTube Click-to-Load Facade */
+.yt-facade {
+  @apply relative block w-full overflow-hidden border border-glass rounded-sm bg-midnight p-0 cursor-pointer;
+  aspect-ratio: 16 / 9;
+}
+
+.yt-facade-thumb {
+  @apply block w-full h-full object-cover opacity-85 pointer-events-none;
+  transition: opacity var(--transition-fast), transform var(--transition-base);
+}
+
+.yt-facade:hover .yt-facade-thumb {
+  @apply opacity-100;
+  transform: scale(1.02);
+}
+
+.yt-facade-play {
+  @apply absolute top-1/2 left-1/2 w-[64px] h-[64px] rounded-full flex items-center justify-center bg-midnight/90 text-acid border border-acid;
+  transform: translate(-50%, -50%);
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.yt-facade:hover .yt-facade-play {
+  @apply bg-acid text-onprimary;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.yt-facade:focus-visible {
+  outline: 2px solid var(--color-acid);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yt-facade:hover .yt-facade-thumb {
+    transform: none;
+  }
+  .yt-facade:hover .yt-facade-play {
+    transform: translate(-50%, -50%);
+  }
+}
+

@@ -150,11 +150,16 @@ export default function AiChat() {
       });
     };
 
+    let timeZone: string | undefined;
+    try {
+      timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    } catch {}
+
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, history: historyForAPI, lang }),
+        body: JSON.stringify({ message, history: historyForAPI, lang, timeZone }),
       });
 
       if (!response.ok) {
@@ -342,23 +347,21 @@ export default function AiChat() {
           )}
         </div>
         <div className="ai-chat-input-container">
-          <div className="ai-chat-input-wrapper">
-            <textarea className="ai-chat-input" id="ai-chat-input" ref={inputRef}
-                      placeholder={t('chat.placeholder')} aria-label={t('chat.inputAria')}
-                      rows={1} value={input}
-                      onChange={e => { setInput(e.target.value); autoResize(e.target); }}
-                      onKeyDown={e => {
-                        if (e.key === 'Enter' && !e.shiftKey) {
-                          e.preventDefault();
-                          if (e.nativeEvent.isComposing || e.keyCode === 229) return;
-                          sendMessage();
-                        }
-                      }} />
-            <button className="ai-chat-send" aria-label={t('chat.send')} disabled={isSending}
-                    onClick={() => sendMessage()}>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-            </button>
-          </div>
+          <textarea className="ai-chat-input" id="ai-chat-input" ref={inputRef}
+                    placeholder={t('chat.placeholder')} aria-label={t('chat.inputAria')}
+                    rows={1} value={input}
+                    onChange={e => { setInput(e.target.value); autoResize(e.target); }}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+                        sendMessage();
+                      }
+                    }} />
+          <button className="ai-chat-send" aria-label={t('chat.send')} disabled={isSending}
+                  onClick={() => sendMessage()}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
         </div>
         {confirmDialog}
       </div>
