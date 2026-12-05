@@ -11,8 +11,7 @@ const SELECTOR = [
   '.soundcloud-embed-container',
   '.youtube-embed-container',
   '.twitch-embed-container',
-  '.about-visual',
-  '.footer-wordmark'
+  '.about-visual'
 ].join(', ');
 
 // Mobile Reveal — IntersectionObserver statt GSAP (pointer:coarse laedt kein GSAP)
