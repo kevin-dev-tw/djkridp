@@ -121,10 +121,6 @@
   #contact.section {
   @apply py-12 px-0 pb-12 min-h-auto block;
 }
-
-  .copyright {
-  @apply flex-row gap-2 justify-center;
-}
 }
 
 @media (max-width: 480px) {

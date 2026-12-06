@@ -29,6 +29,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .footer-marquee-text {
+  animation: none;
+}
+}
+
 /* Riesen-Wortmarke (Poster-Abschlussstempel) */
 .footer-wordmark-wrap {
   @apply flex justify-center items-center w-full px-4 m-0 overflow-hidden select-none pointer-events-none;

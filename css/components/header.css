@@ -168,10 +168,10 @@
 }
 
 .sky-toggle__stars-container {
-  @apply absolute left-[0.312em] w-[2.75em] h-auto;
+  @apply absolute left-[0.312em] w-[2.75em] h-auto top-1/2 opacity-0;
   color: var(--sky-stars);
-  top: -100%;
-  transition: var(--transition);
+  transform: translateY(-50%);
+  transition: opacity var(--transition);
 }
 
 /* Aktionen bei Nacht (checked) */
@@ -179,16 +179,17 @@
   background-color: var(--sky-night);
 }
 
+/* Position bleibt auf left/top — Zustandwechsel laeuft ueber transform (DESIGN.md §7) */
 .sky-toggle__checkbox:checked + .sky-toggle__container .sky-toggle__circle-container {
-  left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter));
+  transform: translateX(calc(var(--container-width) - var(--container-height)));
 }
 
 .sky-toggle__checkbox:checked + .sky-toggle__container .sky-toggle__circle-container:hover {
-  left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter) - 0.187em);
+  transform: translateX(calc(var(--container-width) - var(--container-height) - 0.187em));
 }
 
 .sky-toggle__circle-container:hover {
-  left: calc(var(--circle-container-offset) + 0.187em);
+  transform: translateX(0.187em);
 }
 
 .sky-toggle__checkbox:checked + .sky-toggle__container .sky-toggle__moon {
@@ -196,12 +197,11 @@
 }
 
 .sky-toggle__checkbox:checked + .sky-toggle__container .sky-toggle__clouds {
-  bottom: -4.062em;
+  transform: translateY(3.437em);
 }
 
 .sky-toggle__checkbox:checked + .sky-toggle__container .sky-toggle__stars-container {
-  @apply top-1/2;
-  transform: translateY(-50%);
+  opacity: 1;
 }
 
 .lang-switch {

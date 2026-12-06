@@ -241,7 +241,6 @@ export function LangProvider({ children }: { children: ReactNode }) {
     if (!(SUPPORTED as readonly string[]).includes(next)) next = 'de';
     setLangState(next);
     try { localStorage.setItem(LANG_KEY, next); } catch {}
-    window.I18N_LANG = next;
     syncHeadMeta(next);
     try { history.replaceState(null, '', `?lang=${next}${window.location.hash}`); } catch {}
     // Vanilla-Module (strands.js etc.) hören weiterhin auf das Event
@@ -252,9 +251,6 @@ export function LangProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    window.I18N = I18N as unknown as Record<string, Record<string, string>>;
-    window.I18N_LANG = lang;
-    window.t = (key: string) => (I18N[lang] as Record<string, string>)[key] ?? (I18N.de as Record<string, string>)[key] ?? key;
     syncHeadMeta(lang);
   }, [lang]);
 

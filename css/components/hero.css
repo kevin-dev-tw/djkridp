@@ -17,12 +17,15 @@
 }
 }
 
-.hero-subtitle {
-  @apply font-mono text-sm text-onsurface max-w-[60ch] mt-0 mx-0 mb-4 leading-[1.7] font-normal uppercase tracking-[0.08em];
+/* GSAP-Szenen laufen bei reduced-motion nicht — Titel ohne JS-Eingriff sichtbar halten */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title {
+  @apply opacity-100;
+}
 }
 
-.hero-subtitle:last-of-type {
-  @apply mb-0;
+.hero-subtitle {
+  @apply font-mono text-sm text-onsurface max-w-[60ch] mt-0 mx-0 mb-4 leading-[1.7] font-normal uppercase tracking-[0.08em];
 }
 
 /* Credit-Zeile direkt unter dem Untertitel */

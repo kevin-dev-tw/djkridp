@@ -13,9 +13,6 @@ interface SmootherLike {
 
 interface Window {
   smoother?: SmootherLike | null;
-  I18N?: Record<string, Record<string, string>>;
-  I18N_LANG?: string;
-  t?: (key: string) => string;
   twitchIsLive?: boolean;
   strandsLiveInstance?: StrandsOrb | null;
   strandsHeaderInstance?: StrandsOrb | null;
@@ -24,7 +21,7 @@ interface Window {
   pauseHeaderOrb?: () => void;
 }
 
-// GSAP plugin 在執行期由 useGsapScenes 註冊為全域
+// GSAP plugin 在執行期由 lib/gsap-scenes.ts 註冊為全域
 declare const ScrollTrigger: {
   refresh(): void;
 } | undefined;

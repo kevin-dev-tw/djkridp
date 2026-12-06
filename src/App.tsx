@@ -25,6 +25,9 @@ export default function App() {
     let cancelled = false;
     import('./lib/gsap-scenes').then(m => {
       if (!cancelled) cleanup = m.initSmoother(() => setSmootherReady(true));
+    }).catch(() => {
+      // GSAP-Chunk nicht ladbar — Hero-Titel darf nicht unsichtbar bleiben
+      document.querySelector<HTMLElement>('.hero-title')?.style.setProperty('opacity', '1');
     });
     return () => { cancelled = true; cleanup?.(); };
   }, []);
@@ -37,6 +40,8 @@ export default function App() {
     let cancelled = false;
     import('./lib/gsap-scenes').then(m => {
       if (!cancelled && rootRef.current) ctx = m.initScenes(rootRef.current);
+    }).catch(() => {
+      document.querySelector<HTMLElement>('.hero-title')?.style.setProperty('opacity', '1');
     });
     return () => { cancelled = true; ctx?.revert(); };
   }, [lang, smootherReady]);

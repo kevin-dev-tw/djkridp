@@ -48,10 +48,6 @@ html.menu-open .ai-chat-button {
   background: var(--surface);
 }
 
-.ai-chat-button .material-symbols-outlined {
-  @apply hidden;
-}
-
 .ai-chat-container {
   @apply fixed bottom-[2rem] right-[2rem] w-[400px] h-[600px] rounded-lg border border-line flex flex-col z-[1000] opacity-0 invisible;
   max-width: calc(100% - 4rem);
