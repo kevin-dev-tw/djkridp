@@ -72,17 +72,23 @@ html[data-theme="dark"] .twitch-live-orb.is-live {
 }
 
 .twitch-schedule-item {
-  @apply flex items-baseline gap-4 py-2 px-4 border-b border-glass rounded-sm text-sm text-onsurface;
+  @apply flex items-baseline gap-4 py-2 px-4 border-t border-line rounded-sm text-sm text-onsurface;
   margin: 0 calc(-1 * var(--spacing-md));
   transition: background-color var(--transition-fast);
 }
 
-.twitch-schedule-item:hover {
-  background: var(--surface-hover);
+.twitch-schedule-item:last-child {
+  @apply border-b border-line;
 }
 
-.twitch-schedule-item:last-child {
-  border-bottom: none;
+.twitch-schedule-item:hover {
+  @apply bg-surface-2;
+}
+
+.twitch-schedule-item:hover .twitch-schedule-time,
+.twitch-schedule-item:hover .twitch-schedule-cat,
+.twitch-schedule-item:hover .twitch-schedule-badge {
+  @apply text-onsurface;
 }
 
 .twitch-schedule-item.is-next .twitch-schedule-date,
@@ -102,6 +108,7 @@ html[data-theme="dark"] .twitch-live-orb.is-live {
 
 .twitch-schedule-time {
   @apply shrink-0 font-mono text-xs text-muted;
+  transition: color var(--transition-fast);
 }
 
 .twitch-schedule-title {
@@ -111,6 +118,7 @@ html[data-theme="dark"] .twitch-live-orb.is-live {
 
 .twitch-schedule-cat {
   @apply text-muted text-xs;
+  transition: color var(--transition-fast);
 }
 
 .twitch-schedule-item.is-canceled .twitch-schedule-title {
@@ -119,6 +127,7 @@ html[data-theme="dark"] .twitch-live-orb.is-live {
 
 .twitch-schedule-badge {
   @apply shrink-0 font-mono text-xs tracking-[0.1em] uppercase text-muted;
+  transition: color var(--transition-fast);
 }
 
 .twitch-schedule-vacation {
