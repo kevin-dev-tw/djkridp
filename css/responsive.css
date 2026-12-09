@@ -225,8 +225,13 @@
   transition: transform var(--transition-base);
 }
 
-  .nav-link:hover::after {
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
   transform: scaleX(1);
+}
+
+  .nav-link.is-active {
+  @apply text-onsurface;
 }
 
   .contact-link {

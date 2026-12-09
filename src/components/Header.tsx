@@ -133,6 +133,44 @@ export default function Header() {
     smoothScrollTo('#' + id);
   };
 
+  // Scrollspy — aktiver Nav-Link folgt dem Abschnitt an der 40%-Viewport-Linie.
+  // Intervall statt scroll-Event: funktioniert auch unter GSAP ScrollSmoother (transform-basiert).
+  useEffect(() => {
+    const links = Array.from(headerRef.current?.querySelectorAll<HTMLElement>('.nav-link') ?? []);
+    const pairs = NAV_ITEMS
+      .map(item => ({
+        id: item.id,
+        link: links.find(l => l.getAttribute('href') === '#' + item.id),
+        el: document.getElementById(item.id)
+      }))
+      .filter((p): p is { id: string; link: HTMLElement; el: HTMLElement } => !!p.link && !!p.el);
+    if (!pairs.length) return;
+
+    const update = () => {
+      const line = window.innerHeight * 0.4;
+      let active = pairs[0].id;
+      for (const p of pairs) {
+        const r = p.el.getBoundingClientRect();
+        if (r.height === 0) continue; // z. B. #streams ohne API-Daten hidden
+        if (r.top <= line) active = p.id; else break;
+      }
+      pairs.forEach(p => {
+        const on = p.id === active;
+        p.link.classList.toggle('is-active', on);
+        if (on) p.link.setAttribute('aria-current', 'location');
+        else p.link.removeAttribute('aria-current');
+      });
+    };
+
+    update();
+    const id = window.setInterval(update, 120);
+    window.addEventListener('resize', update);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener('resize', update);
+    };
+  }, [lang]);
+
   const renderSkyToggle = (suffix: string) => (
     <label className="sky-toggle" id={`theme-toggle-label-${suffix}`} htmlFor={`theme-toggle-checkbox-${suffix}`}
            aria-label={t('theme.toggle')}

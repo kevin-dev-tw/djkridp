@@ -46,3 +46,17 @@
   @apply text-acid border-acid;
 }
 
+/* Scroll-Hinweis — Mono-Marke am unteren Viewport-Rand, blendet beim Scrollen aus */
+.hero-scroll-hint {
+  @apply absolute bottom-[var(--spacing-lg)] left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 font-mono text-[10px] font-medium tracking-[0.25em] uppercase text-muted;
+  transition: opacity 0.4s ease;
+}
+
+.hero-scroll-hint.is-hidden {
+  @apply opacity-0;
+}
+
+.hero-scroll-hint-line {
+  @apply block w-px h-8 bg-line;
+}
+

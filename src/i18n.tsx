@@ -24,6 +24,7 @@ export const I18N = {
     'theme.modeLight': 'Riso Print (Hell)',
 
     'hero.subtitle': 'Multi-Genre DJ und ehemaliges Mitglied von Future Breeze aus Osnabrück (Deutschland)',
+    'hero.scrollHint': 'Scroll',
 
     'about.title': 'Über mich',
     'about.imgAlt': 'DJKridP Live DJ Performance an den Turntables',
@@ -117,6 +118,7 @@ export const I18N = {
     'theme.modeLight': 'Riso Print (Light)',
 
     'hero.subtitle': 'Multi-genre DJ and former member of Future Breeze from Osnabrück, Germany',
+    'hero.scrollHint': 'Scroll',
 
     'about.title': 'About',
     'about.imgAlt': 'DJKridP live DJ performance at the turntables',
