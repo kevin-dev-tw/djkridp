@@ -216,12 +216,13 @@
 }
 
   .nav-link::after {
-  @apply absolute left-0 right-0 h-[2px];
+  @apply absolute left-0 right-0 h-[3px];
   content: "";
   bottom: calc(-1 * var(--spacing-md));
   background: var(--color-acid);
   transform: scaleX(0);
-  transition: transform var(--transition-fast);
+  transform-origin: left center;
+  transition: transform var(--transition-base);
 }
 
   .nav-link:hover::after {

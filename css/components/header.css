@@ -56,13 +56,12 @@
 }
 
 .nav-link {
-  @apply font-mono text-muted font-medium py-2 px-0 block relative no-underline uppercase tracking-[0.1em] text-xs border-b-[2px] border-transparent;
-  transition: color var(--transition-fast), border-color var(--transition-fast);
+  @apply font-mono text-muted font-medium py-2 px-0 block relative no-underline uppercase tracking-[0.1em] text-xs;
+  transition: color var(--transition-fast);
 }
 
 .nav-link:hover {
   @apply text-onsurface;
-  border-bottom-color: var(--color-acid);
 }
 
 .header-actions {
