@@ -58,7 +58,11 @@ export default function Contact() {
                      tabIndex={link.disabled ? -1 : undefined}>
                     <span className="contact-name">{link.name}</span>
                     <span className="contact-handle">{link.handleKey ? t(link.handleKey) : link.handle}</span>
-                    <span className="contact-arrow" aria-hidden="true">&#8594;</span>
+                    <span className="contact-arrow" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <path d="M2.5 9.5 9.5 2.5M9.5 2.5H4M9.5 2.5v5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
+                      </svg>
+                    </span>
                   </a>
                 ))}
               </div>

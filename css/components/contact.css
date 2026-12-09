@@ -34,7 +34,7 @@
 }
 
 .contact-arrow {
-  @apply font-mono text-muted;
+  @apply inline-flex text-muted;
   transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
@@ -45,6 +45,10 @@
 .contact-link:hover .contact-handle,
 .contact-link:hover .contact-arrow {
   @apply text-onsurface;
+}
+
+.contact-link:hover .contact-arrow {
+  transform: translate(1px, -1px);
 }
 
 .contact-link.disabled {
