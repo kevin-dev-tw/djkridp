@@ -1,6 +1,7 @@
 * {
   @apply m-0 p-0;
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Natives Focus-Outline zurückgesetzt, barrierefreies Tastatur-focus-visible */
