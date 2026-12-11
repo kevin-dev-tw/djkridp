@@ -1,5 +1,6 @@
 .header {
   @apply bg-midnight fixed top-[var(--announcement-height)] left-0 right-0 z-[1000] py-4 px-0 border-b border-glass;
+  padding-top: calc(1rem + env(safe-area-inset-top));
   transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
