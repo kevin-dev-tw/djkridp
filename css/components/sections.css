@@ -1,5 +1,6 @@
 #home {
   @apply min-h-screen min-h-dvh flex items-center bg-midnight relative pt-[var(--header-offset)];
+  overflow: clip;
 }
 
 #home::before {

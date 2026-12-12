@@ -63,6 +63,10 @@
     <script>
         (function() {
             try {
+                var season = new URLSearchParams(window.location.search).get('season');
+                if (season === 'xmas' || (season !== 'off' && new Date().getMonth() === 11)) {
+                    document.documentElement.setAttribute('data-season', 'xmas');
+                }
                 var s = localStorage.getItem('djkridp_theme');
                 if (s === 'light' || s === 'dark') {
                     document.documentElement.setAttribute('data-theme', s);

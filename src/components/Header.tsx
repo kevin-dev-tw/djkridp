@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef, useCallback, createElement, type MouseEvent as ReactMouseEvent } from 'react';
 import { useLang, type Lang, type TranslationKey } from '../i18n';
+import { isXmasSeason } from '../lib/season';
+import SnowflakeIcon from './SnowflakeIcon';
 
 type Theme = 'dark' | 'light';
 
@@ -198,10 +200,15 @@ export default function Header() {
     </label>
   );
 
+  const xmas = isXmasSeason();
+
   return (
     <header className="header" ref={headerRef}>
       <div className="header-content">
-        <button className="logo" onClick={() => { if (menuOpen) closeMenu(); smoothScrollTo('#home'); }}>DJKridP</button>
+        <button className="logo" onClick={() => { if (menuOpen) closeMenu(); smoothScrollTo('#home'); }}>
+          <span>DJKridP</span>
+          {xmas && <SnowflakeIcon className="logo-xmas-mark" size={14} />}
+        </button>
         <button className={`mobile-menu-toggle${menuOpen ? ' active' : ''}`} type="button"
                 aria-label={menuOpen ? t('nav.menuClose') : t('nav.menuOpen')}
                 aria-expanded={menuOpen} aria-controls="site-nav"

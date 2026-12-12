@@ -322,15 +322,16 @@ void main() {
   const updateCursorTheme = () => {
     const attr = document.documentElement.getAttribute('data-theme');
     const isLight = attr === 'light' || (!attr && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+    const isXmas = document.documentElement.getAttribute('data-season') === 'xmas';
     const s = settingsRef.current;
     if (isLight) {
       s.theme = 'light';
-      s.color = '#FF4D00';
-      s.secondaryColor = '#C93B00';
+      s.color = isXmas ? '#B91C1C' : '#FF4D00';
+      s.secondaryColor = isXmas ? '#991B1B' : '#C93B00';
     } else {
       s.theme = 'dark';
-      s.color = '#FFB13D';
-      s.secondaryColor = '#E09320';
+      s.color = isXmas ? '#E8C468' : '#FFB13D';
+      s.secondaryColor = isXmas ? '#C59E3F' : '#E09320';
     }
   };
 

@@ -2,10 +2,22 @@
   @apply text-left relative z-[1] min-h-screen min-h-dvh w-full flex items-center justify-center;
 }
 
+.hero-snow {
+  @apply absolute inset-0 w-full h-full pointer-events-none z-[0];
+}
+
 .hero .wrap {
   @apply relative z-[1];
 }
 
+
+.hero-xmas-badge {
+  @apply inline-flex items-center gap-2 mb-5 py-[6px] px-3 border border-acid/60 bg-surface-low rounded-sm font-mono text-xs font-medium tracking-[0.12em] uppercase text-acid max-w-full;
+}
+
+.hero-xmas-icon {
+  @apply shrink-0;
+}
 
 .hero-title {
   @apply text-[clamp(3.5rem,_15vw,_12rem)] mb-6 text-strong font-display font-normal tracking-[-0.02em] uppercase leading-[0.95] opacity-0;

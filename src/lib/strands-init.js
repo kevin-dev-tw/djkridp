@@ -2,15 +2,7 @@
 // strands.js stellt window.initStrands / ensureHeaderOrb / pauseHeaderOrb bereit.
 import './strands.js';
 
-const AMBER_PALETTE = ['#FFA24C', '#FFB13D', '#E09320', '#FFF5E6', '#FFC970', '#E09320', '#995500'];
-const RISO_PALETTE = ['#FF7A47', '#FF4D00', '#D93800', '#FFF5EE', '#FFA07A', '#C93B00', '#802000'];
-
-const getActiveTheme = () => {
-  const attr = document.documentElement.getAttribute('data-theme');
-  if (attr === 'light' || attr === 'dark') return attr;
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-};
-const getThemePalette = () => (getActiveTheme() === 'light' ? RISO_PALETTE : AMBER_PALETTE);
+const getThemePalette = () => window.getStrandsThemePalette?.() || ['#FFA24C', '#FFB13D', '#E09320', '#FFF5E6', '#FFC970', '#E09320', '#995500'];
 
 let started = false;
 

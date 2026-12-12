@@ -24,6 +24,7 @@ export const I18N = {
     'theme.modeLight': 'Riso Print (Hell)',
 
     'hero.subtitle': 'Multi-Genre DJ und ehemaliges Mitglied von Future Breeze aus Osnabrück (Deutschland)',
+    'hero.xmasBadge': 'Frohe Weihnachten · Limitiertes Feiertags-Theme (nur im Dezember)',
     'hero.scrollHint': 'Scroll',
 
     'about.title': 'Über mich',
@@ -81,6 +82,7 @@ export const I18N = {
     'chat.clear': 'Verlauf löschen',
     'chat.close': 'Schließen',
     'chat.greeting': 'Hi! Ich bin der AI-Assistent von DJKridP. Frag mich etwas oder wähle eines der Themen.',
+    'chat.greetingXmas': 'Frohe Weihnachten! Ich bin der AI-Assistent von DJKridP. Frag mich etwas oder wähle eines der Themen.',
     'chat.q1': 'Über DJKridP & Future Breeze',
     'chat.q1q': 'Erzähl mir über DJKridP und seine Zeit bei Future Breeze',
     'chat.q2': 'Tour-Dates & Auftritte',
@@ -121,6 +123,7 @@ export const I18N = {
     'theme.modeLight': 'Riso Print (Light)',
 
     'hero.subtitle': 'Multi-genre DJ and former member of Future Breeze from Osnabrück, Germany',
+    'hero.xmasBadge': 'Merry Christmas · Holiday-Limited Theme (December Only)',
     'hero.scrollHint': 'Scroll',
 
     'about.title': 'About',
@@ -178,6 +181,7 @@ export const I18N = {
     'chat.clear': 'Clear history',
     'chat.close': 'Close',
     'chat.greeting': "Hi! I'm DJKridP's AI assistant. Ask me anything or pick a topic below.",
+    'chat.greetingXmas': "Merry Christmas! I'm DJKridP's AI assistant. Ask me anything or pick a topic below.",
     'chat.q1': 'About DJKridP & Future Breeze',
     'chat.q1q': 'Tell me about DJKridP and his time with Future Breeze',
     'chat.q2': 'Tour dates & shows',

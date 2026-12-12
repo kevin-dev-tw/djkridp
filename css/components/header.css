@@ -24,10 +24,19 @@
 }
 
 .logo {
-  @apply text-2xl font-normal p-0 text-onsurface tracking-[-0.02em] inline-block cursor-pointer font-display uppercase;
+  @apply text-2xl font-normal p-0 text-onsurface tracking-[-0.02em] inline-flex items-center gap-2 cursor-pointer font-display uppercase;
   transition: color var(--transition-base);
   background: none;
   border: none;
+}
+
+.logo-xmas-mark {
+  @apply text-acid shrink-0;
+  transition: transform var(--transition-base);
+}
+
+.logo:hover .logo-xmas-mark {
+  transform: rotate(30deg);
 }
 
 @media (min-width: 769px) {

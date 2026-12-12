@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo, type UIEvent, type ChangeEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useLang, type TranslationKey } from '../i18n';
 import { formatReply } from '../lib/formatReply';
+import { isXmasSeason } from '../lib/season';
 
 const API_URL = '/api/chat';
 const STORAGE_KEY = 'ai_chat_history';
@@ -361,7 +362,7 @@ export default function AiChat() {
             <div className="ai-chat-empty-state" id="ai-chat-empty-state">
               <div className="ai-chat-row other ai-chat-greeting">
                 <div className="ai-chat-message-wrapper">
-                  <div className="ai-chat-message other">{t('chat.greeting')}</div>
+                  <div className="ai-chat-message other">{t(isXmasSeason() ? 'chat.greetingXmas' : 'chat.greeting')}</div>
                 </div>
               </div>
               <div className="quick-questions-panel">

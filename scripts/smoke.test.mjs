@@ -80,3 +80,13 @@ test('API handlers enforce HTTP methods and expose fetchSchedule', async () => {
   await scheduleHandler({ method: 'POST' }, resSchedule);
   assert.equal(resSchedule.statusCode, 405);
 });
+
+test('December-only xmas season theme hooks and CSS tokens are present', () => {
+  const html = readText('index.html');
+  assert.match(html, /getMonth\(\)\s*===\s*11/);
+  assert.match(html, /data-season.*xmas/);
+
+  const vars = readText('css/variables.css');
+  assert.match(vars, /html\[data-season="xmas"\]/);
+  assert.match(vars, /html\[data-season="xmas"\]\[data-theme="light"\]/);
+});

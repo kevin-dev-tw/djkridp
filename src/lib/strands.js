@@ -31,13 +31,40 @@
     '#802000'  // dunkle Riso-Tintenbasis
   ];
 
+  // Dezember-Edition: Frost Gold (Dark) & Crimson Riso (Light)
+  const XMAS_DARK_PALETTE = [
+    '#F3DA91',
+    '#E8C468',
+    '#C59E3F',
+    '#F4F4F0',
+    '#F7E7B4',
+    '#C59E3F',
+    '#7C601D'
+  ];
+
+  const XMAS_LIGHT_PALETTE = [
+    '#DC2626',
+    '#B91C1C',
+    '#991B1B',
+    '#F7F3EA',
+    '#EF4444',
+    '#7F1D1D',
+    '#450A0A'
+  ];
+
   const getActiveTheme = () => {
     const attr = document.documentElement.getAttribute('data-theme');
     if (attr === 'light' || attr === 'dark') return attr;
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   };
 
-  const getThemePalette = () => (getActiveTheme() === 'light' ? RISO_PALETTE : AMBER_PALETTE);
+  const getThemePalette = () => {
+    const isLight = getActiveTheme() === 'light';
+    if (document.documentElement.getAttribute('data-season') === 'xmas') {
+      return isLight ? XMAS_LIGHT_PALETTE : XMAS_DARK_PALETTE;
+    }
+    return isLight ? RISO_PALETTE : AMBER_PALETTE;
+  };
 
   const VERT = `#version 300 es
 in vec2 position;
@@ -794,4 +821,5 @@ void main() {
   });
 
   window.initStrands = initStrands;
+  window.getStrandsThemePalette = getThemePalette;
 })();

@@ -254,3 +254,94 @@ html[data-theme="dark"] {
   --banner-text: #FFB13D;
 
 }
+
+/* Dezember-Edition (automatisch aktiv im Monat 12 via data-season="xmas") */
+html[data-season="xmas"] {
+  --color-acid: #E8C468;
+  --color-acid-light: #F3DA91;
+  --color-acid-ink: #E8C468;
+
+  --midnight-base: #080B10;
+  --surface: #10141C;
+  --surface-container: #10141C;
+  --surface-container-low: #0C0F16;
+
+  --on-primary: #080B10;
+
+  --outline: #3B4252;
+  --outline-variant: #212633;
+  --glass-border: #212633;
+
+  --halftone-dot: rgba(244, 244, 240, 0.16);
+  --empty-dot: rgba(232, 196, 104, 0.06);
+  --overlay-bg: rgba(8, 11, 16, 0.86);
+  --banner-text: #E8C468;
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-season="xmas"]:not([data-theme="dark"]) {
+    --color-acid: #B91C1C;
+    --color-acid-light: #DC2626;
+    --color-acid-ink: #991B1B;
+
+    --midnight-base: #F7F3EA;
+    --surface: #EDE7DA;
+    --surface-container: #EDE7DA;
+    --surface-container-low: #F2ECE1;
+
+    --on-primary: #F7F3EA;
+
+    --outline: #BFB4A2;
+    --outline-variant: #D9D0C0;
+    --glass-border: #D9D0C0;
+
+    --halftone-dot: rgba(26, 26, 24, 0.10);
+    --empty-dot: rgba(185, 28, 28, 0.05);
+    --overlay-bg: rgba(247, 243, 234, 0.88);
+    --banner-text: #1A1A18;
+  }
+}
+
+html[data-season="xmas"][data-theme="light"] {
+  --color-acid: #B91C1C;
+  --color-acid-light: #DC2626;
+  --color-acid-ink: #991B1B;
+
+  --midnight-base: #F7F3EA;
+  --surface: #EDE7DA;
+  --surface-container: #EDE7DA;
+  --surface-container-low: #F2ECE1;
+
+  --on-primary: #F7F3EA;
+
+  --outline: #BFB4A2;
+  --outline-variant: #D9D0C0;
+  --glass-border: #D9D0C0;
+
+  --halftone-dot: rgba(26, 26, 24, 0.10);
+  --empty-dot: rgba(185, 28, 28, 0.05);
+  --overlay-bg: rgba(247, 243, 234, 0.88);
+  --banner-text: #1A1A18;
+}
+
+html[data-season="xmas"][data-theme="dark"] {
+  --color-acid: #E8C468;
+  --color-acid-light: #F3DA91;
+  --color-acid-ink: #E8C468;
+
+  --midnight-base: #080B10;
+  --surface: #10141C;
+  --surface-container: #10141C;
+  --surface-container-low: #0C0F16;
+
+  --on-primary: #080B10;
+
+  --outline: #3B4252;
+  --outline-variant: #212633;
+  --glass-border: #212633;
+
+  --halftone-dot: rgba(244, 244, 240, 0.16);
+  --empty-dot: rgba(232, 196, 104, 0.06);
+  --overlay-bg: rgba(8, 11, 16, 0.86);
+  --banner-text: #E8C468;
+}
