@@ -1,5 +1,5 @@
 .header {
-  @apply bg-midnight fixed top-[var(--announcement-height)] left-0 right-0 z-[1000] py-4 px-0 border-b border-glass;
+  @apply bg-midnight fixed top-[var(--announcement-height)] left-0 right-0 z-[1000] py-4 px-0;
   padding-top: calc(1rem + env(safe-area-inset-top));
   transition: background-color var(--transition-base), border-color var(--transition-base);
 }
@@ -14,7 +14,7 @@
 }
 
 .twitch-banner {
-  @apply fixed top-0 left-0 right-0 z-[1000] py-2 px-6 bg-midnight text-center font-mono text-xs font-medium tracking-[0.08em] uppercase text-acid;
+  @apply fixed top-0 left-0 right-0 z-[1000] py-0 px-6 bg-midnight text-center font-mono text-xs font-medium tracking-[0.08em] uppercase text-acid;
 }
 
 .header-content {
