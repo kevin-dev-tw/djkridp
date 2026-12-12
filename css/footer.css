@@ -1,18 +1,17 @@
 /* Footer-Content-Layout */
 .footer {
-  @apply bg-midnight text-onsurface border-t border-line relative overflow-hidden;
+  @apply bg-midnight text-onsurface border-t border-line relative;
   padding: 0 0 calc(var(--spacing-2xl) + 2rem);
   margin-top: 0 !important;
 }
 
 /* Footer-Marquee (Laufband ueber der Wortmarke) */
 .footer-marquee {
-  @apply overflow-hidden border-b border-line mb-8 mx-auto max-w-[1200px];
+  @apply overflow-hidden border-b border-line mb-8;
 }
 
 .footer-back-to-top {
-  @apply absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-xs font-medium tracking-[0.08em] uppercase text-onsurface border border-line cursor-pointer px-3 py-1.5 z-[1003];
-  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+  @apply absolute top-[-28px] left-1/2 -translate-x-1/2 font-mono text-xs font-medium tracking-[0.08em] uppercase text-onsurface border-t border-l border-r border-line cursor-pointer px-3 py-1.5 z-[1003];
   background: var(--midnight-base);
   transition: color var(--transition-fast), border-color var(--transition-fast);
 }

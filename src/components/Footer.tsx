@@ -3,8 +3,6 @@ import { useLang } from '../i18n';
 const MARQUEE_TEXT = 'Come On And Play The Music Loud DJKridP live On Twitch';
 
 export default function Footer() {
-  const { t } = useLang();
-
   const scrollToTop = () => {
     if (window.smoother) {
       window.smoother.scrollTo('#home', true, 'top 0px');
@@ -18,9 +16,9 @@ export default function Footer() {
       <button
         className="footer-back-to-top"
         onClick={scrollToTop}
-        aria-label={t('footer.backToTop')}
+        aria-label="Back to top"
       >
-        {t('footer.backToTop')}
+        Back To Top
       </button>
       <div className="footer-marquee" aria-hidden="true">
         <span className="footer-marquee-content">
