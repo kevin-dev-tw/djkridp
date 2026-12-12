@@ -216,12 +216,12 @@
 }
 
   .nav-link::after {
-  @apply absolute left-0 right-0 h-[3px];
+  @apply absolute left-0 right-0 h-[3px] rounded-full;
   content: "";
   bottom: calc(-1 * var(--spacing-md));
   background: var(--color-acid);
   transform: scaleX(0);
-  transform-origin: left center;
+  transform-origin: center;
   transition: transform var(--transition-base);
 }
 
