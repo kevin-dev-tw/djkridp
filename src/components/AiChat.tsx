@@ -37,22 +37,33 @@ export default function AiChat() {
   const messagesRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sessionRef = useRef(0);
 
   const [messages, setMessages] = useState<Message[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) as Message[] : [];
+      if (!saved) return [];
+      return (JSON.parse(saved) as Message[]).map(({ _justAdded, ...m }) => ({
+        ...m,
+        typing: false,
+      }));
     } catch {
       return [];
     }
   });
 
-  const hasMessages = messages.some(m => m.content && m.content.trim());
-  const validMessages = useMemo(() => messages.filter(m => m.content && m.content.trim()), [messages]);
+  const hasMessages = messages.some(m => (m.content && m.content.trim()) || m.typing);
+  const validMessages = useMemo(
+    () => messages.filter(m => (m.content && m.content.trim()) || m.typing),
+    [messages]
+  );
   const virtualScrollEnabled = validMessages.length > VIRTUAL_SCROLL_THRESHOLD;
 
   const saveHistory = useCallback((msgs: Message[]) => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(msgs)); } catch {}
+    try {
+      const clean = msgs.map(({ _justAdded, ...m }) => m);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+    } catch {}
   }, []);
 
   const autoResize = useCallback((el: HTMLTextAreaElement | null) => {
@@ -115,7 +126,9 @@ export default function AiChat() {
   };
 
   const clearHistory = () => {
+    sessionRef.current += 1;
     setMessages([]);
+    setIsSending(false);
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
   };
 
@@ -123,6 +136,7 @@ export default function AiChat() {
     const message = (text ?? input).trim();
     if (!message || isSending) return;
 
+    const currentSession = ++sessionRef.current;
     setInput('');
     autoResize(inputRef.current);
     setIsSending(true);
@@ -141,14 +155,49 @@ export default function AiChat() {
       .map(m => ({ role: m.role, content: m.content }));
 
     let fullResponse = '';
+    let displayedLength = 0;
+    let streamFinished = false;
+    let streamError: string | null = null;
     let lastSave = Date.now();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const patchAssistant = (patch: Partial<Message>) => {
+      if (sessionRef.current !== currentSession) return;
       setMessages(prev => {
+        if (!prev.length) return prev;
         const copy = [...prev];
         copy[copy.length - 1] = { ...copy[copy.length - 1], ...patch };
         return copy;
       });
     };
+
+    // Gepufferter Schreibmaschinen-Effekt über requestAnimationFrame
+    let rafId = 0;
+    let resolveTyping = () => {};
+    const typingDone = new Promise<void>(resolve => { resolveTyping = resolve; });
+
+    const tickTypewriter = () => {
+      if (sessionRef.current !== currentSession || streamError !== null) {
+        resolveTyping();
+        return;
+      }
+      if (displayedLength < fullResponse.length) {
+        const remaining = fullResponse.length - displayedLength;
+        const step = reduceMotion
+          ? remaining
+          : streamFinished
+            ? Math.max(2, Math.ceil(remaining / 6))
+            : Math.max(1, Math.ceil(remaining / 10));
+        displayedLength = Math.min(fullResponse.length, displayedLength + step);
+        patchAssistant({ content: fullResponse.slice(0, displayedLength) });
+      }
+      if (streamFinished && displayedLength >= fullResponse.length) {
+        resolveTyping();
+        return;
+      }
+      rafId = requestAnimationFrame(tickTypewriter);
+    };
+    rafId = requestAnimationFrame(tickTypewriter);
 
     let timeZone: string | undefined;
     try {
@@ -180,12 +229,7 @@ export default function AiChat() {
 
       while (true) {
         const { done, value } = await reader.read();
-        if (done) {
-          if (fullResponse === '') {
-            patchAssistant({ content: t('chat.noResponse'), typing: false });
-          }
-          break;
-        }
+        if (done) break;
 
         buffer += decoder.decode(value, { stream: true });
         const lines = buffer.split('\n');
@@ -198,52 +242,56 @@ export default function AiChat() {
             if (!jsonStr) continue;
             const data = JSON.parse(jsonStr);
             if (data.error) {
-              patchAssistant({ content: data.error, typing: false });
+              streamError = data.error;
               break;
             }
             if (data.content) {
               fullResponse += data.content;
-              patchAssistant({ content: fullResponse });
-              if (Date.now() - lastSave > 1000) {
+              if (Date.now() - lastSave > 1000 && sessionRef.current === currentSession) {
                 setMessages(prev => { saveHistory(prev); return prev; });
                 lastSave = Date.now();
               }
             }
             if (data.done) {
-              patchAssistant({ typing: false });
               break;
             }
           } catch {}
         }
+        if (streamError !== null) break;
       }
 
-      if (buffer.trim().startsWith('data: ')) {
+      if (streamError === null && buffer.trim().startsWith('data: ')) {
         try {
           const data = JSON.parse(buffer.trim().slice(6).trim());
-          if (data.content) {
-            fullResponse += data.content;
-            patchAssistant({ content: fullResponse });
-          }
+          if (data.content) fullResponse += data.content;
+          if (data.error) streamError = data.error;
         } catch {}
       }
 
-      if (fullResponse === '') {
-        setMessages(prev => {
-          const copy = [...prev];
-          if (!copy[copy.length - 1].content) {
-            copy[copy.length - 1] = { ...copy[copy.length - 1], content: t('chat.noResponseShort'), typing: false };
-          }
-          return copy;
-        });
+      streamFinished = true;
+      await typingDone;
+
+      if (sessionRef.current !== currentSession) return;
+
+      if (streamError !== null) {
+        patchAssistant({ content: streamError, typing: false });
+      } else if (fullResponse === '') {
+        patchAssistant({ content: t('chat.noResponseShort'), typing: false });
       } else {
-        patchAssistant({ completed: true, typing: false });
+        patchAssistant({ content: fullResponse, completed: true, typing: false });
         setMessages(prev => { saveHistory(prev); return prev; });
       }
     } catch (error) {
-      patchAssistant({ content: error instanceof Error ? error.message : t('chat.sendError'), typing: false });
+      streamError = error instanceof Error ? error.message : t('chat.sendError');
+      cancelAnimationFrame(rafId);
+      resolveTyping();
+      patchAssistant({ content: streamError, typing: false });
     } finally {
-      setIsSending(false);
-      window.strandsHeaderInstance?.setEnergy?.(0.55, 0.9);
+      cancelAnimationFrame(rafId);
+      if (sessionRef.current === currentSession) {
+        setIsSending(false);
+        window.strandsHeaderInstance?.setEnergy?.(0.55, 0.9);
+      }
     }
   };
 
@@ -331,17 +379,30 @@ export default function AiChat() {
           {virtualScrollEnabled && virtualWindow.start > 0 && (
             <div className="virtual-scroll-spacer" style={{ height: virtualWindow.start * ESTIMATED_ITEM_HEIGHT }} />
           )}
-          {validMessages.slice(virtualWindow.start, virtualWindow.end).map((msg, i) => (
-            <div className={`ai-chat-row ${msg.role === 'user' ? 'mine' : 'other'}`} key={virtualWindow.start + i}>
-              <div className="ai-chat-message-wrapper">
-                <div className={`ai-chat-message ${msg.role === 'user' ? 'mine' : 'other'}${msg.typing ? ' typing' : ''}`}>
-                  {msg.role === 'assistant'
-                    ? <span dangerouslySetInnerHTML={{ __html: formatReply(msg.content || '') }} />
-                    : msg.content}
+          {validMessages.slice(virtualWindow.start, virtualWindow.end).map((msg, i) => {
+            const isThinking = msg.role === 'assistant' && !!msg.typing && !msg.content.trim();
+            const isTyping = msg.role === 'assistant' && !!msg.typing && !!msg.content.trim();
+            return (
+              <div
+                className={`ai-chat-row ${msg.role === 'user' ? 'mine' : 'other'}${msg._justAdded ? ' just-added' : ''}`}
+                key={virtualWindow.start + i}
+              >
+                <div className="ai-chat-message-wrapper">
+                  <div className={`ai-chat-message ${msg.role === 'user' ? 'mine' : 'other'}${isThinking ? ' is-thinking' : ''}${isTyping ? ' typing' : ''}`}>
+                    {msg.role === 'assistant' ? (
+                      isThinking ? (
+                        <span className="ai-chat-thinking" role="status" aria-live="polite">{t('chat.thinking')}</span>
+                      ) : (
+                        <span dangerouslySetInnerHTML={{ __html: formatReply(msg.content || '') }} />
+                      )
+                    ) : (
+                      msg.content
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
           {virtualScrollEnabled && virtualWindow.end < validMessages.length && (
             <div className="virtual-scroll-spacer" style={{ height: (validMessages.length - virtualWindow.end) * ESTIMATED_ITEM_HEIGHT }} />
           )}

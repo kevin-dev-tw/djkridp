@@ -100,6 +100,7 @@ export const I18N = {
     'chat.noResponseShort': 'Keine Antwort erhalten.',
     'chat.apiError': 'API-Anfrage fehlgeschlagen',
     'chat.sendError': 'Entschuldigung, ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.',
+    'chat.thinking': 'Denkt nach...',
   },
 
   en: {
@@ -196,6 +197,7 @@ export const I18N = {
     'chat.noResponseShort': 'No response received.',
     'chat.apiError': 'API request failed',
     'chat.sendError': 'Sorry, an error occurred. Please try again later.',
+    'chat.thinking': 'Thinking...',
   }
 };
 
