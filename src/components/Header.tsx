@@ -200,9 +200,6 @@ export default function Header() {
 
   return (
     <header className="header" ref={headerRef}>
-      <div className="twitch-banner" aria-hidden="true">
-        唯一網址 https://djkridp.vercel.app/
-      </div>
       <div className="header-content">
         <button className="logo" onClick={() => { if (menuOpen) closeMenu(); smoothScrollTo('#home'); }}>DJKridP</button>
         <button className={`mobile-menu-toggle${menuOpen ? ' active' : ''}`} type="button"

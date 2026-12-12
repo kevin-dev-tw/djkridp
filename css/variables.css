@@ -116,7 +116,7 @@
   --spacing-3xl: 4rem;
 
   /* Layout */
-  --announcement-height: 34px;
+  --announcement-height: 0px;
   --header-offset: calc(90px + var(--announcement-height) + env(safe-area-inset-top));
 
   /* Typografie */
