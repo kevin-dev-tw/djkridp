@@ -74,6 +74,8 @@ export const I18N = {
     'contact.channel': 'Kanal',
     'contact.server': 'Server',
 
+    'footer.backToTop': 'Oben',
+
     'chat.buttonAria': 'AI-Assistent',
     'chat.title': 'AI-Assistent',
     'chat.clear': 'Verlauf löschen',
@@ -167,6 +169,8 @@ export const I18N = {
     'contact.music': 'Music',
     'contact.channel': 'Channel',
     'contact.server': 'Server',
+
+    'footer.backToTop': 'Top',
 
     'chat.buttonAria': 'AI Assistant',
     'chat.title': 'AI Assistant',

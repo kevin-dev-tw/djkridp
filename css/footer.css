@@ -10,6 +10,18 @@
   @apply overflow-hidden border-b border-line mb-8;
 }
 
+.footer-back-to-top {
+  @apply absolute top-0 right-0 -translate-y-1/2 font-mono text-xs font-medium tracking-[0.08em] uppercase text-onsurface border border-line cursor-pointer px-3 py-1.5;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+  background: var(--midnight-base);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.footer-back-to-top:hover {
+  @apply text-onprimary border-acid;
+  background: var(--color-acid);
+}
+
 .footer-marquee-content {
   @apply relative z-[1] overflow-hidden whitespace-nowrap w-full flex items-center;
 }
