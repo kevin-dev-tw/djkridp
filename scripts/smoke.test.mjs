@@ -89,4 +89,13 @@ test('December-only xmas season theme hooks and CSS tokens are present', () => {
   const vars = readText('css/variables.css');
   assert.match(vars, /html\[data-season="xmas"\]/);
   assert.match(vars, /html\[data-season="xmas"\]\[data-theme="light"\]/);
+  assert.match(vars, /--fairy-1/);
+
+  const hero = readText('src/components/Hero.tsx');
+  assert.match(hero, /FairyLights/);
+  const heroCss = readText('css/components/hero.css');
+  assert.match(heroCss, /\.fairy-lights/);
+
+  const chatApi = readText('api/chat.js');
+  assert.match(chatApi, /season === 'xmas'/);
 });

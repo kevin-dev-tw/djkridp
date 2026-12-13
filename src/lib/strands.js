@@ -31,25 +31,25 @@
     '#802000'  // dunkle Riso-Tintenbasis
   ];
 
-  // Dezember-Edition: Frost Gold (Dark) & Crimson Riso (Light)
+  // Dezember-Edition: Christmas Lights (Dark) & Holiday Riso (Light)
   const XMAS_DARK_PALETTE = [
-    '#F3DA91',
-    '#E8C468',
-    '#C59E3F',
+    '#F87171',
+    '#EF4444',
     '#F4F4F0',
-    '#F7E7B4',
-    '#C59E3F',
-    '#7C601D'
+    '#4ADE80',
+    '#FBBF24',
+    '#DC2626',
+    '#16A34A'
   ];
 
   const XMAS_LIGHT_PALETTE = [
     '#DC2626',
     '#B91C1C',
-    '#991B1B',
     '#F7F3EA',
-    '#EF4444',
-    '#7F1D1D',
-    '#450A0A'
+    '#16A34A',
+    '#15803D',
+    '#B45309',
+    '#166534'
   ];
 
   const getActiveTheme = () => {
@@ -502,7 +502,7 @@ void main() {
       if (st.lost || !program) return;
       const isLight = getActiveTheme() === 'light';
       opts.lightMode = isLight;
-      opts.colors = isLight ? RISO_PALETTE : AMBER_PALETTE;
+      opts.colors = getThemePalette();
       updatePalette(opts.colors);
       gl.viewport(0, 0, st.width, st.height);
       gl.uniform2f(loc.uResolution, st.width, st.height);

@@ -326,12 +326,12 @@ void main() {
     const s = settingsRef.current;
     if (isLight) {
       s.theme = 'light';
-      s.color = isXmas ? '#B91C1C' : '#FF4D00';
-      s.secondaryColor = isXmas ? '#991B1B' : '#C93B00';
+      s.color = isXmas ? '#15803D' : '#FF4D00';
+      s.secondaryColor = isXmas ? '#166534' : '#C93B00';
     } else {
       s.theme = 'dark';
-      s.color = isXmas ? '#E8C468' : '#FFB13D';
-      s.secondaryColor = isXmas ? '#C59E3F' : '#E09320';
+      s.color = isXmas ? '#DC2626' : '#FFB13D';
+      s.secondaryColor = isXmas ? '#B91C1C' : '#E09320';
     }
   };
 

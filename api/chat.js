@@ -76,12 +76,14 @@ const LANG_CONFIG = {
   de: {
     style: 'Antworte immer auf natürlichem, flüssigem Hochdeutsch in klaren, vollständigen Sätzen.',
     respond: 'Antworte auf Deutsch',
+    xmasNote: 'Es ist Dezember: Du darfst eine dezente weihnachtliche bzw. festliche Note in deine Antworten einbauen, wenn es zum Gespräch passt. Bleibe dabei sachlich und hilfsbereit.',
     offTopic: 'Entschuldigung, ich kann nur Fragen zu den Informationen auf dieser Website beantworten. Bitte fragen Sie etwas über DJKridP, seine Karriere, Werke oder Kontaktinformationen.',
     emptyMsg: 'Nachricht darf nicht leer sein'
   },
   en: {
     style: 'Always reply in natural, fluent English in clear, complete sentences.',
     respond: 'Answer in English',
+    xmasNote: 'It is December: you may add a subtle Christmas or festive touch to your replies when it fits the conversation. Stay helpful and on-topic.',
     offTopic: 'Sorry, I can only answer questions about the information on this website. Please ask something about DJKridP, his career, works, or contact information.',
     emptyMsg: 'Message must not be empty'
   }
@@ -119,7 +121,7 @@ module.exports = async (req, res) => {
     if (typeof body === 'string') {
       body = JSON.parse(body);
     }
-    const { history = [], lang = 'de', timeZone } = body || {};
+    const { history = [], lang = 'de', timeZone, season } = body || {};
     const message = typeof body?.message === 'string' ? body.message.trim().slice(0, MAX_CONTENT_LENGTH) : '';
     const L = LANG_CONFIG[lang] || LANG_CONFIG.de;
 
@@ -153,6 +155,8 @@ WICHTIG:
 Du kennst folgende Informationen über DJKridP: ${WEBSITE_INFO}
 
 ${scheduleSummary}
+
+${season === 'xmas' ? L.xmasNote : ''}
 
 ${L.respond} und verwende nur die obigen Informationen über DJKridP. Beziehe dich bei Folgefragen auf den bisherigen Gesprächsverlauf. Wenn die Frage nicht über DJKridP ist, antworte: "${L.offTopic}"`;
 

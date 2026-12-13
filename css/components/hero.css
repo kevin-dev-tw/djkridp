@@ -72,3 +72,55 @@
   @apply block w-px h-8 bg-line;
 }
 
+/* Fairy Lights — nur im Dezember (data-season="xmas"), von Hero gerendert */
+.fairy-lights {
+  @apply absolute left-0 right-0 pointer-events-none z-[2];
+  top: calc(var(--header-offset) + 2px);
+  height: 40px;
+}
+
+.fairy-lights::before {
+  @apply absolute left-0 right-0;
+  content: "";
+  top: 0;
+  height: 1px;
+  background: var(--outline-variant);
+}
+
+.fairy-light {
+  @apply absolute rounded-full;
+  width: 7px;
+  height: 7px;
+  margin: -1px 0 0 -3.5px;
+  background: currentColor;
+  box-shadow: 0 0 5px 1px currentColor, 0 0 18px 4px currentColor;
+  animation: fairy-twinkle 2.8s ease-in-out infinite;
+}
+
+.fairy-light::after {
+  @apply absolute left-1/2 -translate-x-1/2;
+  content: "";
+  top: -5px;
+  width: 1px;
+  height: 5px;
+  background: var(--outline-variant);
+}
+
+@keyframes fairy-twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fairy-light {
+    animation: none;
+    opacity: 0.85;
+  }
+}
+
