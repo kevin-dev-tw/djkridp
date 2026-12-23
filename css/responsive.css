@@ -11,91 +11,14 @@
   @apply text-[1.8rem];
 }
 
-  .logo,
-  .mobile-menu-toggle {
+  .logo {
   @apply relative z-[2];
 }
 
+  /* 行動版：桌面 .nav 隱藏，改用底部 Bottom-Sheet 選單 */
   .nav {
-  @apply fixed top-[var(--header-offset)] bottom-0 left-0 right-0 z-[1] grid bg-midnight border-b border-line invisible;
-  grid-template-rows: 1fr auto;
-  padding: var(--spacing-sm) var(--spacing-lg) calc(var(--spacing-lg) + env(safe-area-inset-bottom));
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s;
-}
-
-  .nav.active {
-  @apply visible;
-  clip-path: inset(0 0 0% 0);
-  transition: clip-path 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s;
-}
-
-  .nav-list {
-  @apply flex-col items-stretch self-center w-full gap-0 p-0;
-}
-
-  .nav-list > li {
-  @apply opacity-0 border-t border-line;
-  transform: translateY(16px);
-  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
-  transition-delay: calc((6 - var(--sibling-index, 1)) * 0.07s);
-  transition-delay: calc((6 - sibling-index()) * 0.07s);
-}
-
-  .nav-list > li:last-child {
-  @apply border-b border-line;
-}
-
-  .nav.active .nav-list > li {
-  @apply opacity-100;
-  transform: translateY(0);
-  transition-delay: calc((var(--sibling-index, 1) - 1) * 0.07s + 0.25s);
-  transition-delay: calc((sibling-index() - 1) * 0.07s + 0.25s);
-}
-
-  .nav-link {
-  @apply block w-full py-2 px-0 font-display text-[clamp(2.25rem,_11vw,_4rem)] font-normal leading-none tracking-[-0.02em] uppercase text-left text-onsurface no-underline;
-  border-bottom: none;
-  transition: color var(--transition-fast);
-}
-
-  .nav-link::after,
-  .nav-link span::before,
-  .nav-link span::after {
   @apply hidden;
 }
-
-  .nav-link:hover,
-  .nav-link:active {
-  @apply text-acid no-underline;
-}
-
-  .mobile-menu-toggle {
-  @apply inline-flex order-2;
-}
-
-  .header-actions {
-  @apply hidden;
-}
-
-  .nav-controls {
-  @apply flex items-center justify-between w-full pt-6 opacity-0;
-  transition: opacity 0.45s ease-out;
-}
-
-  .nav.active .nav-controls {
-  @apply opacity-100;
-  transition-delay: 0.55s;
-}
-
-  @media (prefers-reduced-motion: reduce) {
-    .nav,
-    .nav-list > li,
-    .nav-controls {
-  transition: none;
-  transform: none;
-}
-  }
   
   .about-layout {
   @apply gap-8;
@@ -135,10 +58,6 @@
   .sky-toggle {
   @apply min-h-[40px];
   --toggle-size: 8px;
-}
-
-  .mobile-menu-toggle {
-  @apply min-h-[40px] py-1 px-[8px] text-[11px];
 }
 
   .wrap {
@@ -232,6 +151,10 @@
 
   .nav-link.is-active {
   @apply text-onsurface;
+}
+
+  .nav-link svg {
+  @apply hidden;
 }
 
   .contact-link {

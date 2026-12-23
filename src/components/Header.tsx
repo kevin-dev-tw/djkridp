@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, createElement, type MouseEvent as ReactMouseEvent } from 'react';
+import { useState, useEffect, useRef, useCallback, type ReactNode, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { useLang, type Lang, type TranslationKey } from '../i18n';
 import { isXmasSeason } from '../lib/season';
 import SnowflakeIcon from './SnowflakeIcon';
@@ -14,6 +14,29 @@ const NAV_ITEMS: { id: string; key: TranslationKey }[] = [
   { id: 'contact', key: 'nav.contact' },
 ];
 
+const iconProps = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.8,
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+  'aria-hidden': true,
+};
+
+const NAV_ICON_INNER: Record<string, ReactNode> = {
+  home: (<><path d="M4 11l8-7 8 7" /><path d="M6.5 9.8V20h11V9.8" /><path d="M10 20v-4.5h4V20" /></>),
+  about: (<><circle cx="12" cy="8.2" r="3.6" /><path d="M4.8 20c.6-3.6 3.6-5.7 7.2-5.7s6.6 2.1 7.2 5.7" /></>),
+  tours: (<><path d="M12 21s-6.5-5.3-6.5-10.3a6.5 6.5 0 0 1 13 0C18.5 15.7 12 21 12 21z" /><circle cx="12" cy="10.5" r="2.3" /></>),
+  streams: (<><rect x="3.5" y="5" width="17" height="14" rx="3" /><path d="M10.5 9.8v4.4l3.8-2.2z" /></>),
+  works: (<><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="2.6" /><circle cx="12" cy="12" r="0.8" fill="currentColor" stroke="none" /></>),
+  contact: (<><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M4 7.5l8 6 8-6" /></>),
+};
+
+const NAV_ICONS: Record<string, ReactNode> = Object.fromEntries(
+  Object.entries(NAV_ICON_INNER).map(([id, inner]) => [id, <svg {...iconProps}>{inner}</svg>])
+);
+
 const THEME_KEY = 'djkridp_theme';
 
 function getCurrentTheme(): Theme {
@@ -24,8 +47,6 @@ function getCurrentTheme(): Theme {
 
 export default function Header() {
   const { lang, t, setLang } = useLang();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [navTop, setNavTop] = useState<number | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const headerBottom = useRef(0);
 
@@ -41,7 +62,6 @@ export default function Header() {
     const measure = () => {
       if (headerRef.current) {
         headerBottom.current = headerRef.current.getBoundingClientRect().bottom;
-        setNavTop(headerBottom.current);
       }
     };
     measure();
@@ -62,55 +82,64 @@ export default function Header() {
     }
   }, []);
 
-  const openMenu = () => {
-    setMenuOpen(true);
-    const first = headerRef.current?.querySelector<HTMLElement>('.nav-link');
-    if (first) setTimeout(() => first.focus({ preventScroll: true }), 0);
-  };
-  const closeMenu = (restoreFocus = false) => {
-    setMenuOpen(false);
-    if (restoreFocus) headerRef.current?.querySelector<HTMLElement>('.mobile-menu-toggle')?.focus();
-  };
-
-  // Klick ausserhalb schliesst Menü und Sprach-Dropdown
-  useEffect(() => {
-    const onDocClick = (e: Event) => {
-      const target = e.target as Element | null;
-      if (menuOpen && headerRef.current && target && !headerRef.current.contains(target)) closeMenu();
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && menuOpen) closeMenu(true);
-      if (e.key === 'Tab' && menuOpen && headerRef.current) {
-        const focusables = [headerRef.current.querySelector<HTMLElement>('.mobile-menu-toggle'),
-          ...headerRef.current.querySelectorAll<HTMLElement>('.nav-link')].filter((el): el is HTMLElement => !!el);
-        const first = focusables[0], last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    };
-    document.addEventListener('click', onDocClick);
-    document.addEventListener('keydown', onKey, true);
-    return () => {
-      document.removeEventListener('click', onDocClick);
-      document.removeEventListener('keydown', onKey, true);
-    };
-  }, [menuOpen]);
-
-  // Menü-Zustand am Root markieren (AI-Button unter dem Panel ausblenden)
-  useEffect(() => {
-    document.documentElement.classList.toggle('menu-open', menuOpen);
-    return () => document.documentElement.classList.remove('menu-open');
-  }, [menuOpen]);
-
-  // Desktop-Resize schliesst Mobilmenü
-  useEffect(() => {
-    const onResize = () => { if (window.innerWidth > 768) setMenuOpen(false); };
-    window.addEventListener('resize', onResize, { passive: true });
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-
   // Sky-Toggle: checked = Nacht/Dark, unchecked = Tag/Light
   const [theme, setThemeState] = useState(getCurrentTheme);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [sheetOpen, setSheetOpen] = useState(false);
+
+  // Bottom-Sheet: html-Klasse für Scroll-Lock, Esc schliesst
+  useEffect(() => {
+    document.documentElement.classList.toggle('sheet-open', sheetOpen);
+    if (!sheetOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSheetOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [sheetOpen]);
+
+  // Bottom-Sheet: Ziehen an Griff/Titel schliesst das Sheet (.follow-finger + threshold)
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const sheetDrag = useRef({ pid: -1, startY: 0, dy: 0, active: false });
+
+  const onSheetPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    sheetDrag.current = { pid: e.pointerId, startY: e.clientY, dy: 0, active: false };
+  };
+  const onSheetPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const d = sheetDrag.current;
+    const sheet = sheetRef.current;
+    if (e.pointerId !== d.pid || !sheet) return;
+    const dy = e.clientY - d.startY;
+    if (!d.active) {
+      if (dy < 8) return;
+      d.active = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      sheet.style.transition = 'none';
+      const overlay = sheet.parentElement;
+      if (overlay) overlay.style.transition = 'none';
+    }
+    d.dy = Math.max(0, dy);
+    sheet.style.transform = `translateY(${d.dy}px)`;
+    const overlay = sheet.parentElement;
+    if (overlay) overlay.style.opacity = String(Math.max(0, 1 - d.dy / 320));
+  };
+  const onSheetPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const d = sheetDrag.current;
+    const sheet = sheetRef.current;
+    if (e.pointerId !== d.pid || !sheet) return;
+    d.pid = -1;
+    sheet.style.transition = '';
+    sheet.style.transform = '';
+    const overlay = sheet.parentElement;
+    if (overlay) {
+      overlay.style.transition = '';
+      overlay.style.opacity = '';
+    }
+    if (d.active && d.dy > 90) setSheetOpen(false);
+    d.active = false;
+    d.dy = 0;
+  };
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: light)');
     const onScheme = (e: MediaQueryListEvent) => {
@@ -131,7 +160,8 @@ export default function Header() {
 
   const onNavClick = (e: ReactMouseEvent, id: string) => {
     e.preventDefault();
-    if (menuOpen) closeMenu();
+    const idx = NAV_ITEMS.findIndex(item => item.id === id);
+    if (idx >= 0) setActiveIndex(idx);
     smoothScrollTo('#' + id);
   };
 
@@ -162,6 +192,8 @@ export default function Header() {
         if (on) p.link.setAttribute('aria-current', 'location');
         else p.link.removeAttribute('aria-current');
       });
+      const idx = NAV_ITEMS.findIndex(item => item.id === active);
+      if (idx >= 0) setActiveIndex(idx);
     };
 
     update();
@@ -202,45 +234,36 @@ export default function Header() {
 
   const xmas = isXmasSeason();
 
+  const sheetIconProps = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.8,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true,
+  };
+
   return (
     <header className="header" ref={headerRef}>
       <div className="header-content">
-        <button className="logo" onClick={() => { if (menuOpen) closeMenu(); smoothScrollTo('#home'); }}>
+        <button className="logo" onClick={() => smoothScrollTo('#home')}>
           <span>DJKridP</span>
           {xmas && <SnowflakeIcon className="logo-xmas-mark" size={14} />}
         </button>
-        <button className={`mobile-menu-toggle${menuOpen ? ' active' : ''}`} type="button"
-                aria-label={menuOpen ? t('nav.menuClose') : t('nav.menuOpen')}
-                aria-expanded={menuOpen} aria-controls="site-nav"
-                onClick={(e) => { e.stopPropagation(); e.preventDefault(); menuOpen ? closeMenu() : openMenu(); }}>
-          <span className="menu-icon" aria-hidden="true">
-            <span className="menu-line" />
-            <span className="menu-line" />
-            <span className="menu-line" />
-          </span>
-        </button>
-        <nav className={`nav${menuOpen ? ' active' : ''}`} id="site-nav"
-             style={navTop != null ? { top: navTop } : undefined}>
+        <nav className="nav" id="site-nav">
           <ul className="nav-list">
             {NAV_ITEMS.map(item => (
               <li key={item.id}>
                 <a href={'#' + item.id} className="nav-link" aria-label={t(item.key)}
+                   title={t(item.key)}
                    onClick={e => onNavClick(e, item.id)}>
+                  {NAV_ICONS[item.id]}
                   <span>{t(item.key)}</span>
                 </a>
               </li>
             ))}
           </ul>
-          <div className="nav-controls">
-            {renderSkyToggle('nav')}
-            <div className={`nav-lang lang-${lang}`} role="group" aria-label={t('nav.langLabel')}>
-              <span className="nav-lang-indicator" aria-hidden="true" />
-              <button className={`nav-lang-btn${lang === 'de' ? ' active' : ''}`} type="button"
-                      onClick={() => setLang('de')}>DE</button>
-              <button className={`nav-lang-btn${lang === 'en' ? ' active' : ''}`} type="button"
-                      onClick={() => setLang('en')}>EN</button>
-            </div>
-          </div>
         </nav>
         <div className="header-actions">
           {renderSkyToggle('header')}
@@ -251,6 +274,53 @@ export default function Header() {
             <button className={`nav-lang-btn${lang === 'en' ? ' active' : ''}`} type="button"
                     onClick={() => setLang('en')}>EN</button>
           </div>
+        </div>
+      </div>
+
+      {/* Mobiler Bottom-Sheet (nur <=768px sichtbar) */}
+      <button type="button" className="nav-sheet-trigger" aria-expanded={sheetOpen}
+              aria-controls="nav-sheet" aria-label={sheetOpen ? t('nav.close') : t('nav.menu')}
+              onClick={() => setSheetOpen(v => !v)}>
+        {sheetOpen ? (
+          <svg {...sheetIconProps}><path d="M6 6l12 12M18 6L6 18" /></svg>
+        ) : (
+          <svg {...sheetIconProps}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        )}
+      </button>
+
+      <div className={`nav-sheet-overlay${sheetOpen ? ' open' : ''}`}
+           onClick={() => setSheetOpen(false)}>
+        <div className="nav-sheet" id="nav-sheet" role="dialog" aria-modal="true"
+             aria-label={t('nav.sections')} ref={sheetRef}
+             onClick={e => e.stopPropagation()}>
+          <div className="nav-sheet-head"
+               onPointerDown={onSheetPointerDown}
+               onPointerMove={onSheetPointerMove}
+               onPointerUp={onSheetPointerUp}
+               onPointerCancel={onSheetPointerUp}>
+            <span className="nav-sheet-handle" aria-hidden="true" />
+            <div className="nav-sheet-title">
+              <span>{t('nav.menu')}</span>
+              <button type="button" className="nav-sheet-close"
+                      aria-label={t('nav.close')}
+                      onClick={() => setSheetOpen(false)}>
+                <svg {...sheetIconProps}><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            </div>
+          </div>
+          <nav className="nav-sheet-grid">
+            {NAV_ITEMS.map((item, i) => (
+              <a key={item.id} href={'#' + item.id}
+                 className={`nav-sheet-link${i === activeIndex ? ' is-active' : ''}`}
+                 onClick={e => {
+                   onNavClick(e, item.id);
+                   setSheetOpen(false);
+                 }}>
+                {NAV_ICONS[item.id]}
+                <span>{t(item.key)}</span>
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
     </header>

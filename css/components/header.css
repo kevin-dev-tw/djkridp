@@ -50,11 +50,6 @@
   @apply flex items-center gap-8;
 }
 
-/* Steuerzeile (Theme/Sprache) im Mobil-Menü – Desktop ausgeblendet */
-.nav-controls {
-  @apply hidden;
-}
-
 @media (min-width: 769px) {
   .nav {
   @apply ml-0 mr-0;
@@ -217,8 +212,7 @@
   @apply flex items-center;
 }
 
-/* 分段語系控制 — 行動版（.nav-controls）與桌面版（.header-actions）共用，
-   琥珀色指示器以 transform 在 DE/EN 之間滑動 */
+/* 分段語系控制 — 琥珀色指示器以 transform 在 DE/EN 之間滑動 */
 .nav-lang {
   @apply relative flex gap-[2px] p-[3px] border border-line rounded-full;
 }
@@ -267,62 +261,6 @@
   @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
   clip: rect(0, 0, 0, 0);
 }
-
-.mobile-menu-toggle {
-  @apply hidden items-center justify-center w-[44px] min-w-[44px] h-[44px] min-h-[44px] p-0 bg-transparent border border-line rounded-full text-onsurface font-mono text-xs font-medium tracking-[0.1em] uppercase cursor-pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
-}
-
-
-.mobile-menu-toggle:focus-visible {
-  outline: 2px solid var(--color-acid);
-  outline-offset: 2px;
-}
-
-.mobile-menu-toggle.active {
-  @apply bg-acid border-acid text-onprimary;
-}
-
-.menu-icon {
-  @apply relative block w-[20px] h-[14px];
-}
-
-.menu-line {
-  @apply absolute left-0 w-full h-[2px] rounded-[1px] bg-current;
-  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.3s ease;
-}
-
-.menu-line:nth-child(1) {
-  @apply top-0;
-}
-.menu-line:nth-child(2) {
-  @apply top-[6px];
-}
-.menu-line:nth-child(3) {
-  @apply top-[12px];
-}
-
-.mobile-menu-toggle.active .menu-line:nth-child(1) {
-  transform: translateY(6px) rotate(45deg);
-}
-
-.mobile-menu-toggle.active .menu-line:nth-child(2) {
-  @apply opacity-0;
-}
-
-.mobile-menu-toggle.active .menu-line:nth-child(3) {
-  transform: translateY(-6px) rotate(-45deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .menu-line {
-  transition: none;
-}
-}
-
-
-
 
 main {
   @apply bg-transparent;

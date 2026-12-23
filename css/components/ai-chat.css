@@ -5,11 +5,6 @@
   transition: transform 0.18s ease, opacity 0.18s ease, visibility 0.18s;
 }
 
-html.menu-open .ai-chat-button {
-  @apply opacity-0 invisible pointer-events-none;
-  transform: scale(0.5);
-}
-
 .ai-chat-button.orb-hidden {
   @apply opacity-0 invisible pointer-events-none;
   transform: scale(0.5);
