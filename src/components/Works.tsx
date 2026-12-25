@@ -124,7 +124,7 @@ export default function Works() {
 
         <div className="spotify-embed-container">
           <h2>{t('sp.title')}</h2>
-          <iframe ref={spotifyRef} className="lazy-embed" title="Spotify Track Player" width="100%" height="152" frameBorder="0" allowFullScreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" data-src="https://open.spotify.com/embed/track/2xzEE0duyUNaVJeEy7O32l?utm_source=generator&si=0773130152c94ccd" />
+          <iframe ref={spotifyRef} className="lazy-embed rounded-sm" title="Spotify Artist Player" width="100%" height="352" frameBorder="0" allowFullScreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" data-src="https://open.spotify.com/embed/artist/22Mjn2JlrMAPgUEqozf4Re?utm_source=generator&theme=0&si=f6f49d952a134f84" />
         </div>
 
         <div className="soundcloud-embed-container" id="release">
@@ -135,6 +135,7 @@ export default function Works() {
           </div>
         </div>
 
+        <div className="youtube-grid">
         {YOUTUBE_EMBEDS.map(video => (
           <div className="youtube-embed-container" id={video.id} key={video.id}>
             <h2>{t(video.titleKey)}</h2>
@@ -174,6 +175,7 @@ export default function Works() {
             )}
           </div>
         ))}
+        </div>
 
         <div className="twitch-embed-container" id="live">
           <h2 className="twitch-embed-head">

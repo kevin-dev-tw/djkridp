@@ -24,6 +24,7 @@ const QUICK_QUESTIONS: { num: string; label: TranslationKey; question: Translati
   { num: '02', label: 'chat.q2', question: 'chat.q2q' },
   { num: '03', label: 'chat.q3', question: 'chat.q3q' },
   { num: '04', label: 'chat.q4', question: 'chat.q4q' },
+  { num: '05', label: 'chat.q5', question: 'chat.q5q' },
 ];
 
 

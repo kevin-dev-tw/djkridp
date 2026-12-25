@@ -64,7 +64,9 @@
         (function() {
             try {
                 var season = new URLSearchParams(window.location.search).get('season');
-                if (season === 'xmas' || (season !== 'off' && new Date().getMonth() === 11)) {
+                var now = new Date();
+                var xmasWindow = now.getMonth() === 11 && now.getDate() <= 25;
+                if (season === 'xmas' || (season !== 'off' && xmasWindow)) {
                     document.documentElement.setAttribute('data-season', 'xmas');
                 }
                 var s = localStorage.getItem('djkridp_theme');

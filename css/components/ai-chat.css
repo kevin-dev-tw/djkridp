@@ -635,7 +635,7 @@
   }
 
   .ai-chat-input {
-    @apply min-h-[44px] py-[11px] pl-[16px] pr-[6px];
+    @apply min-h-[44px] py-[11px] pl-[16px] pr-[6px] text-[16px];
   }
 
   .ai-chat-send {

@@ -46,7 +46,7 @@ The name is DJKridP. Public copy stays factual and specific to the biography alr
 
 - Poster page: `index.html` mounting `src/App.tsx`, with German and English strings in `src/i18n.tsx`.
 - Portrait: `images/Foto_539.jpg`. Twitch offline still: `images/offline.jpg`.
-- Spotify track embed id `2xzEE0duyUNaVJeEy7O32l`. Artist: https://open.spotify.com/artist/22Mjn2JlrMAPgUEqozf4Re
+- Spotify artist embed `22Mjn2JlrMAPgUEqozf4Re`. Artist: https://open.spotify.com/artist/22Mjn2JlrMAPgUEqozf4Re
 - SoundCloud album Mind & Soul, playlist `2079462015`, label We Love Trance Records. Hypeddit: https://hypeddit.com/u1shci
 - Twitch: https://www.twitch.tv/djkridp — schedule: https://www.twitch.tv/djkridp/schedule
 - No press quotes, testimonials, follower counts, or announced show dates are in the repo beyond live Twitch data. Do not write them.

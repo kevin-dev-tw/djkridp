@@ -195,6 +195,21 @@ html[data-theme="dark"] .twitch-live-orb.is-live {
   border: 0;
 }
 
+/* YouTube: デスクトップは2列並列、モバイルは従来通り縦積み */
+.youtube-grid {
+  @apply block;
+}
+
+@media (min-width: 769px) {
+  .youtube-grid {
+    @apply grid grid-cols-2 gap-x-6 items-start mt-16;
+  }
+
+  .youtube-grid .youtube-embed-container {
+    @apply mt-0;
+  }
+}
+
 /* YouTube Click-to-Load Facade */
 .yt-facade {
   @apply relative block w-full overflow-hidden border border-glass rounded-sm bg-midnight p-0 cursor-pointer;
