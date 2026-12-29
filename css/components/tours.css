@@ -1,38 +1,31 @@
-/* Tours — Gestapelte Pass-Karten (Sticky Card Stacking) */
-.country-stack {
-  @apply flex flex-col gap-8 mt-8 relative pb-16;
+/* Tours — Setlist-Zeilen (identisch zu About / Works) */
+.tours-list {
+  @apply mt-8 border-t border-glass;
 }
 
-.tour-card {
-  @apply sticky bg-surface-low border border-line rounded-lg py-6 px-8 flex flex-col justify-between min-h-[180px];
-  top: calc(var(--header-offset) + 20px + var(--card-index) * 14px);
+.tour-row {
+  @apply grid gap-8 py-6 px-4 border-b border-glass rounded-sm items-baseline;
+  grid-template-columns: 100px 1fr auto;
   transition: background-color var(--transition-fast);
 }
 
-.tour-card:hover {
+.tour-row:hover {
   @apply bg-surface-2;
 }
 
-.tour-card-header {
-  @apply flex items-center justify-between w-full font-mono text-xs tracking-[0.1em] uppercase text-muted pb-4 border-b border-glass;
+.tour-row:hover .tour-country {
+  @apply text-acid;
 }
 
-.tour-card-num {
-  @apply text-acid font-bold;
+.tour-num {
+  @apply font-mono text-sm font-medium tracking-[0.1em] text-acid;
 }
 
-.tour-card-tag {
-  @apply text-muted;
-}
-
-.tour-card-body {
-  @apply pt-6 pb-2;
-}
-
-.tour-card-country {
-  @apply font-display text-[clamp(2.2rem,_7vw,_5.5rem)] font-normal uppercase tracking-[-0.02em] leading-none m-0 text-strong;
-  text-wrap: balance;
+.tour-country {
+  @apply m-0 text-strong text-2xl font-display font-normal uppercase tracking-[-0.01em] leading-[1.2];
   transition: color var(--transition-fast);
 }
 
-
+.tour-tag {
+  @apply font-mono text-xs tracking-[0.1em] uppercase text-muted shrink-0;
+}

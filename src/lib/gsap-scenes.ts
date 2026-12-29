@@ -41,7 +41,7 @@ export function initSmoother(onReady: () => void): () => void {
 export function initScenes(root: HTMLElement) {
   return gsap.context(() => {
     // Von GSAP übernommene Elemente: CSS-Animationen aus, um transform/opacity-Konflikte zu vermeiden
-    gsap.utils.toArray<HTMLElement>('.section-title, .bio-row, .tour-card, .work-row, .contact-group, .contact-link')
+    gsap.utils.toArray<HTMLElement>('.section-title, .bio-row, .tour-row, .work-row, .contact-group, .contact-link')
       .forEach(el => { el.style.animation = 'none'; });
 
     // 0. Hero-Titel-Entrance — Zeichen-Aufstieg mit Maske (Chars kommen aus <CharSplit/>)
@@ -99,6 +99,7 @@ export function initScenes(root: HTMLElement) {
     // 4. Setlist-Listen — ScrollTrigger.batch-Stapel-Reveal
     [
       '.bio-list .bio-row',
+      '.tours-list .tour-row',
       '.works-list .work-row',
       '.contact-links .contact-group-label, .contact-links .contact-link:not(.disabled)'
     ].forEach(sel => {
@@ -115,43 +116,6 @@ export function initScenes(root: HTMLElement) {
       // Schon passierte Eintraege direkt im Endzustand halten (Langwechsel-Rebuild)
       sts.forEach(st => { if (st.trigger && st.progress > 0) gsap.set(st.trigger, { opacity: 1, y: 0 }); });
     });
-
-    // 4.4 Tours-Karten — Fade-Reveal + GSAP-Pin-Stapelung
-    // (natives sticky greift im transformierten Smooth-Wrapper nicht;
-    //  ScrollTrigger pinnt unter ScrollSmoother automatisch via pinType 'transform'. Mobil: CSS-sticky)
-    const tourStack = document.getElementById('country-stack');
-    const tourCards = gsap.utils.toArray<HTMLElement>('#tours .tour-card');
-    if (tourCards.length) {
-      gsap.set(tourCards, { opacity: 0 });
-      const tourSts = ScrollTrigger.batch(tourCards, {
-        start: 'top 92%',
-        onEnter: batch => gsap.to(batch, {
-          opacity: 1, duration: 0.6, stagger: 0.08,
-          ease: 'power3.out'
-        })
-      });
-      tourSts.forEach(st => { if (st.trigger && st.progress > 0) gsap.set(st.trigger, { opacity: 1 }); });
-
-      if (window.smoother && tourStack) {
-        // Pin-Tops aus dem CSS-sticky-Wert auslesen, dann top/position neutralisieren,
-        // damit GSAP den Offset nicht zusätzlich in Layout und Pin-Position einrechnet
-        const pinTops = tourCards.map((card, i) => {
-          const t = parseFloat(getComputedStyle(card).top);
-          return isNaN(t) ? 144 + i * 14 : t;
-        });
-        tourCards.forEach(card => { card.style.position = 'relative'; card.style.top = '0px'; });
-        tourCards.forEach((card, i) => {
-          ScrollTrigger.create({
-            trigger: card,
-            start: `top ${pinTops[i]}px`,
-            endTrigger: tourStack,
-            end: () => `bottom ${pinTops[i] + card.offsetHeight}px`,
-            pin: true,
-            pinSpacing: false
-          });
-        });
-      }
-    }
 
     // 4.5 About-Bild — Clip-Reveal durch Abschnitts-Stapel ersetzt (Konflikt mit Pinning)
     const aboutImg = root.querySelector<HTMLElement>('.about-image');
@@ -178,10 +142,5 @@ export function initScenes(root: HTMLElement) {
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
-
-    return () => {
-      // position/top sind Inline-Overrides und werden vom gsap.context-Revert nicht zurückgesetzt
-      tourCards.forEach(card => { card.style.position = ''; card.style.top = ''; });
-    };
   }, root);
 }

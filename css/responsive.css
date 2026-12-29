@@ -68,21 +68,18 @@
   @apply pt-[15px];
 }
   
-  .tour-card {
-  @apply py-4 px-4 min-h-[140px];
-  top: calc(var(--header-offset) + 10px + var(--card-index) * 10px);
+  .tour-row {
+  @apply gap-y-1 gap-x-4 py-5 px-4;
+  grid-template-columns: 1fr auto;
 }
 
-  .tour-card-country {
-  @apply text-[clamp(1.6rem,_9vw,_3.5rem)];
+  .tour-country {
+  @apply text-xl;
+  grid-column: 1 / -1;
 }
 
-  .tour-card-header {
+  .tour-tag {
   @apply text-[10px];
-}
-
-  .country-stack {
-  @apply gap-4;
 }
 
   .soundcloud-embed-container,

@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import SectionTitle from './SectionTitle';
 import { useLang } from '../i18n';
 
@@ -10,17 +9,13 @@ export default function TourStack() {
     <section id="tours" className="section" aria-label={t('tours.title')}>
       <div className="wrap">
         <SectionTitle i18nKey="tours.title" />
-        <div className="country-stack" id="country-stack">
+        <div className="tours-list">
           {COUNTRIES.map((code, i) => (
-            <article className="tour-card" style={{ '--card-index': i } as CSSProperties} key={code}>
-              <div className="tour-card-header">
-                <span className="tour-card-num">{String(i + 1).padStart(2, '0')} / {String(COUNTRIES.length).padStart(2, '0')}</span>
-                <span className="tour-card-tag">TOUR ARCHIVE</span>
-              </div>
-              <div className="tour-card-body">
-                <h3 className="tour-card-country">{t(`country.${code}`)}</h3>
-              </div>
-            </article>
+            <div className="tour-row" key={code}>
+              <span className="tour-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="tour-country">{t(`country.${code}`)}</h3>
+              <span className="tour-tag">TOUR ARCHIVE</span>
+            </div>
           ))}
         </div>
       </div>

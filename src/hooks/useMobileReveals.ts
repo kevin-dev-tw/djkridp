@@ -3,8 +3,8 @@ import { useEffect, type RefObject } from 'react';
 const SELECTOR = [
   '.section-title',
   '.bio-row',
+  '.tour-row',
   '.work-row',
-  '.tour-card',
   '.twitch-schedule-list',
   '.contact-group',
   '.spotify-embed-container',
