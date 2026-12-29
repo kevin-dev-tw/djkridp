@@ -81,22 +81,12 @@ test('API handlers enforce HTTP methods and expose fetchSchedule', async () => {
   assert.equal(resSchedule.statusCode, 405);
 });
 
-test('December 1-25 xmas season theme hooks and CSS tokens are present', () => {
+test('Theme switching works and Acid Poster tokens are present', () => {
   const html = readText('index.html');
-  assert.match(html, /getMonth\(\)\s*===\s*11/);
-  assert.match(html, /getDate\(\)\s*<=\s*25/);
-  assert.match(html, /data-season.*xmas/);
+  assert.match(html, /data-theme/);
 
   const vars = readText('css/variables.css');
-  assert.match(vars, /html\[data-season="xmas"\]/);
-  assert.match(vars, /html\[data-season="xmas"\]\[data-theme="light"\]/);
-  assert.match(vars, /--fairy-1/);
-
-  const hero = readText('src/components/Hero.tsx');
-  assert.match(hero, /FairyLights/);
-  const heroCss = readText('css/components/hero.css');
-  assert.match(heroCss, /\.fairy-lights/);
-
-  const chatApi = readText('api/chat.js');
-  assert.match(chatApi, /season === 'xmas'/);
+  assert.match(vars, /html\[data-theme="light"\]/);
+  assert.match(vars, /html\[data-theme="dark"\]/);
+  assert.match(vars, /--color-acid/);
 });

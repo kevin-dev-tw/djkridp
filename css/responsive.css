@@ -2,7 +2,7 @@
   html {
   @apply text-[14px];
 }
-  
+
   .header-content {
   @apply flex-nowrap relative justify-between py-0 px-4;
 }

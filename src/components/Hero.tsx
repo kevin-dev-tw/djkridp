@@ -1,14 +1,9 @@
 import { useEffect, useRef } from 'react';
 import CharSplit from './CharSplit';
-import HeroSnow from './HeroSnow';
-import FairyLights from './FairyLights';
-import SnowflakeIcon from './SnowflakeIcon';
 import { useLang } from '../i18n';
-import { isXmasSeason } from '../lib/season';
 
 export default function Hero() {
   const { t } = useLang();
-  const xmas = isXmasSeason();
   const sectionRef = useRef<HTMLElement>(null);
 
   // Scroll-Hinweis ausblenden, sobald die Hero zur Haelfte aus dem Viewport scrollt
@@ -30,15 +25,7 @@ export default function Hero() {
 
   return (
     <section id="home" className="hero" ref={sectionRef}>
-      {xmas && <HeroSnow />}
-      {xmas && <FairyLights />}
       <div className="wrap">
-        {xmas && (
-          <p className="hero-xmas-badge">
-            <SnowflakeIcon className="hero-xmas-icon" size={14} />
-            <span>{t('hero.xmasBadge')}</span>
-          </p>
-        )}
         <h1 className="hero-title"><CharSplit text="DJKridP" /></h1>
         <p className="hero-subtitle">{t('hero.subtitle')}</p>
         <p className="hero-credit">

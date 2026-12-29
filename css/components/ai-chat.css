@@ -88,26 +88,6 @@
   @apply text-onsurface m-0 font-display text-xl font-normal leading-none tracking-[-0.01em] uppercase;
 }
 
-.ai-chat-xmas-mark {
-  @apply text-acid shrink-0;
-  animation: xmas-sway 3.2s ease-in-out infinite;
-}
-
-@keyframes xmas-sway {
-  0%, 100% {
-    transform: rotate(-10deg);
-  }
-  50% {
-    transform: rotate(10deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ai-chat-xmas-mark {
-    animation: none;
-  }
-}
-
 @keyframes pulse {
   0%, 100% {
     opacity: 1;
@@ -460,7 +440,8 @@
 }
 
 .ai-chat-input {
-  @apply flex-1 min-w-0 min-h-[44px] max-h-[180px] overflow-hidden py-[11px] pl-[16px] pr-[6px] rounded-sm text-[15px] leading-[1.35] text-onsurface bg-transparent align-middle;
+  @apply flex-1 min-w-0 min-h-[44px] max-h-[180px] overflow-hidden py-[11px] pl-[16px] pr-[6px] rounded-sm text-[15px] leading-[1.35] bg-transparent align-middle;
+  color: var(--color-acid);
   field-sizing: content;
   resize: none;
   border: none;
@@ -469,6 +450,10 @@
   box-sizing: border-box;
   touch-action: manipulation;
   -webkit-touch-callout: none;
+}
+
+html[data-theme="light"] .ai-chat-input {
+  color: var(--on-surface);
 }
 
 .ai-chat-input::-webkit-scrollbar {

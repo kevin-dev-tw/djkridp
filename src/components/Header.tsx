@@ -1,7 +1,5 @@
 import { useState, useEffect, useRef, useCallback, type ReactNode, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { useLang, type Lang, type TranslationKey } from '../i18n';
-import { isXmasSeason } from '../lib/season';
-import SnowflakeIcon from './SnowflakeIcon';
 
 type Theme = 'dark' | 'light';
 
@@ -232,8 +230,6 @@ export default function Header() {
     </label>
   );
 
-  const xmas = isXmasSeason();
-
   const sheetIconProps = {
     viewBox: '0 0 24 24',
     fill: 'none',
@@ -249,7 +245,6 @@ export default function Header() {
       <div className="header-content">
         <button className="logo" onClick={() => smoothScrollTo('#home')}>
           <span>DJKridP</span>
-          {xmas && <SnowflakeIcon className="logo-xmas-mark" size={14} />}
         </button>
         <nav className="nav" id="site-nav">
           <ul className="nav-list">

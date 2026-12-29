@@ -1,8 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo, type UIEvent, type ChangeEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useLang, type TranslationKey } from '../i18n';
 import { formatReply } from '../lib/formatReply';
-import SnowflakeIcon from './SnowflakeIcon';
-import { isXmasSeason } from '../lib/season';
 
 const API_URL = '/api/chat';
 const STORAGE_KEY = 'ai_chat_history';
@@ -211,7 +209,7 @@ export default function AiChat() {
       const response = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, history: historyForAPI, lang, timeZone, season: isXmasSeason() ? 'xmas' : 'off' }),
+        body: JSON.stringify({ message, history: historyForAPI, lang, timeZone }),
       });
 
       if (!response.ok) {
@@ -345,7 +343,6 @@ export default function AiChat() {
         <div className="ai-chat-header">
           <div className="ai-chat-title-group">
             <div className="ai-chat-orb-header" id="ai-chat-orb-header" aria-hidden="true"></div>
-            {isXmasSeason() && <SnowflakeIcon className="ai-chat-xmas-mark" size={15} />}
             <h3>{t('chat.title')}</h3>
           </div>
           <div className="ai-chat-header-actions">
@@ -365,7 +362,7 @@ export default function AiChat() {
             <div className="ai-chat-empty-state" id="ai-chat-empty-state">
               <div className="ai-chat-row other ai-chat-greeting">
                 <div className="ai-chat-message-wrapper">
-                  <div className="ai-chat-message other">{t(isXmasSeason() ? 'chat.greetingXmas' : 'chat.greeting')}</div>
+                  <div className="ai-chat-message other">{t('chat.greeting')}</div>
                 </div>
               </div>
               <div className="quick-questions-panel">
