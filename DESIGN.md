@@ -62,6 +62,10 @@ Floating pill navbar (desktop, ≥769px) → fixed announcement marquee (34px) �
 - **One marquee:** the announcement bar, `transform` translateX only, linear, 20s.
 - **Hovers snap:** 100–150ms max (`--transition-fast`/`--transition-base`). State changes flip like print — underline, invert, done.
 - **Scroll reveals:** `opacity` + `translateY(8px)` via GSAP, `cubic-bezier(0.16, 1, 0.3, 1)` feel, sibling stagger ~60ms.
+- **Pinned scrub (Tours):** ≥1024px + pointer:fine — `#tours` pins while `.tours-grid` becomes a horizontal track scrubbed `x: 0 → -(overflow)`; cards stay a wrapping grid below 1024px.
+- **Anchor jumps:** ScrollSmoother smooth-scroll (`scrollTo`), no View Transitions.
+- **Glow cursor:** WebGL fluid-light trail (`glow-cursor.js`), pointer:fine only.
+- **SVG wordmark:** footer `DJKRIDP` is outlined `<svg><text>` (`textLength` = full width); static, no animation.
 - **Animate only `transform` and `opacity`.** Never `width`/`height`/`top`/`left`, never filters.
 - **No ambient motion:** no breathing, floating, or drifting backgrounds. Static is a feature.
 - `prefers-reduced-motion`: all animation off; content is fully visible and functional with scripting off (progressive enhancement — embeds are `data-src`, schedule section simply stays hidden).

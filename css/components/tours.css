@@ -55,6 +55,21 @@
   @apply text-acid text-[10px] tracking-widest uppercase shrink-0 font-medium;
 }
 
+/* Desktop: Pinned Horizontal-Scrub — Grid wird zur horizontalen Track */
+@media (min-width: 1024px) and (pointer: fine) {
+  .tours-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+  }
+
+  .tours-grid .tour-card {
+    width: 340px;
+    min-height: 210px;
+    flex-shrink: 0;
+  }
+}
+
 @media (max-width: 640px) {
   .tours-grid {
     grid-template-columns: 1fr;

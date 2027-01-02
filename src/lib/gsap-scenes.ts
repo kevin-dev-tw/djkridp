@@ -7,7 +7,6 @@ import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin);
 
-export const isCoarse = () => window.matchMedia('(pointer: coarse)').matches;
 export const isReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ScrollSmoother — persistent, sprachunabhängig (Neuaufbau würde Scrollposition zurücksetzen)
@@ -41,7 +40,7 @@ export function initSmoother(onReady: () => void): () => void {
 export function initScenes(root: HTMLElement) {
   return gsap.context(() => {
     // Von GSAP übernommene Elemente: CSS-Animationen aus, um transform/opacity-Konflikte zu vermeiden
-    gsap.utils.toArray<HTMLElement>('.section-title, .bio-row, .tour-row, .work-row, .contact-group, .contact-link')
+    gsap.utils.toArray<HTMLElement>('.section-title, .bio-dossier-card, .tour-card, .work-card, .contact-group, .contact-link')
       .forEach(el => { el.style.animation = 'none'; });
 
     // 0. Hero-Titel-Entrance — Zeichen-Aufstieg mit Maske (Chars kommen aus <CharSplit/>)
@@ -98,9 +97,7 @@ export function initScenes(root: HTMLElement) {
 
     // 4. Setlist-Listen — ScrollTrigger.batch-Stapel-Reveal
     [
-      '.bio-list .bio-row',
       '.bio-dossier-card',
-      '.tours-list .tour-row',
       '.tour-card',
       '.works-cards-grid .work-card',
       '.contact-links .contact-group-label, .contact-links .contact-link:not(.disabled)'
@@ -122,6 +119,28 @@ export function initScenes(root: HTMLElement) {
     // 4.5 About-Bild — Clip-Reveal durch Abschnitts-Stapel ersetzt (Konflikt mit Pinning)
     const aboutImg = root.querySelector<HTMLElement>('.about-image');
     if (aboutImg) gsap.set(aboutImg, { clipPath: 'inset(0% 0% 0% 0%)' });
+
+    // 4.6 Tours — Pinned Horizontal-Scrub: Sektion pinnt, Karten fahren seitlich durch
+    const tours = root.querySelector<HTMLElement>('#tours');
+    const toursTrack = root.querySelector<HTMLElement>('.tours-grid');
+    const toursWrap = tours?.querySelector<HTMLElement>('.wrap');
+    if (tours && toursTrack && toursWrap && window.matchMedia('(min-width: 1024px)').matches) {
+      const headerH = root.querySelector<HTMLElement>('.header')?.offsetHeight || 72;
+      const dist = () => Math.max(0, toursTrack.scrollWidth - toursWrap.clientWidth);
+      gsap.to(toursTrack, {
+        x: () => -dist(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: tours,
+          start: `top ${headerH}px`,
+          end: () => `+=${dist() + 120}`,
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true
+        }
+      });
+    }
 
     // 5. Media-Embeds — Parallax-Drift entfernt:
     // Scrub-Transform auf schwergewichtigen iframe-Containern (Spotify, SoundCloud,

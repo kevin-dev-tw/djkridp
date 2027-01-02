@@ -11,9 +11,10 @@
 }
 
 .footer-back-to-top {
-  @apply absolute top-[-28px] left-1/2 -translate-x-1/2 font-mono text-xs font-medium tracking-[0.08em] uppercase text-onsurface border-t border-l border-r border-line cursor-pointer px-3 py-1.5 z-[1003] rounded-none;
+  @apply absolute top-[-28px] left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-[0.08em] uppercase text-onsurface border-t border-l border-r border-line cursor-pointer px-3 py-1.5 z-[1003];
+  border-radius: 12px 12px 0 0;
   background: var(--midnight-base);
-  transition: color var(--transition-fast), border-color var(--transition-fast);
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .footer-back-to-top:hover {
@@ -48,21 +49,30 @@
 
 /* Riesen-Wortmarke (Poster-Abschlussstempel) */
 .footer-wordmark-wrap {
-  @apply flex justify-center items-center w-full px-4 m-0 overflow-hidden select-none pointer-events-none;
+  @apply flex justify-center items-center w-full px-4 m-0 overflow-hidden select-none;
   padding-top: var(--spacing-2xl);
   padding-bottom: 0;
 }
 
 .footer-wordmark {
-  @apply font-display text-[clamp(2.5rem,_17vw,_24rem)] font-normal leading-[0.85] tracking-[-0.04em] uppercase text-center whitespace-nowrap text-line block max-w-full;
-  transition: color var(--transition-base);
+  @apply block w-full h-auto;
+}
+
+/* 鏤空描邊字 — SVG-Kontur, stroke-dashoffset 由 GSAP Scrub 繪製 */
+.footer-wordmark-text {
+  font-family: var(--font-family-display);
+  font-size: 210px;
+  letter-spacing: -0.02em;
+  fill: none;
+  stroke: var(--color-acid);
+  stroke-width: 2.5;
 }
 
 /* Responsiver Footer */
 @media (max-width: 768px) {
   .footer {
-  padding: 0 0 calc(var(--spacing-xl) + 2.5rem);
-}
+    padding: 0 0 calc(var(--spacing-xl) + 2.5rem);
+  }
 
   .footer-wordmark-wrap {
   padding-top: var(--spacing-xl);
@@ -71,22 +81,14 @@
   .footer-marquee-text {
   @apply text-xs tracking-[1px];
 }
-
-  .footer-wordmark {
-  @apply text-[clamp(2.25rem,_15vw,_10rem)] tracking-[-0.03em];
-}
 }
 
 @media (max-width: 480px) {
   .footer {
-  padding: 0 0 calc(var(--spacing-lg) + 3rem);
-}
+    padding: 0 0 calc(var(--spacing-lg) + 3rem);
+  }
 
   .footer-wordmark-wrap {
   padding-top: var(--spacing-lg);
-}
-
-  .footer-wordmark {
-  @apply text-[clamp(1.85rem,_15vw,_6rem)] tracking-[-0.02em];
 }
 }

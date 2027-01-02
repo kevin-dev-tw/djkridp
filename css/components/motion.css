@@ -1,7 +1,7 @@
 @media (prefers-reduced-motion: reduce) {
-  .bio-list .bio-row,
-  .tours-list .tour-row,
-  .works-list .work-row,
+  .bio-dossier-card,
+  .tour-card,
+  .work-card,
   .contact-links .contact-link {
   opacity: 1 !important;
   transform: none !important;

@@ -2,16 +2,17 @@ import { useEffect, type RefObject } from 'react';
 
 const SELECTOR = [
   '.section-title',
-  '.bio-row',
-  '.tour-row',
-  '.work-row',
-  '.twitch-schedule-list',
+  '.bio-dossier-card',
+  '.tour-card',
+  '.work-card',
+  '.twitch-featured-card',
+  '.twitch-upcoming-card',
   '.contact-group',
   '.spotify-embed-container',
   '.soundcloud-embed-container',
   '.youtube-embed-container',
   '.twitch-embed-container',
-  '.about-visual'
+  '.artist-dossier-card'
 ].join(', ');
 
 // Mobile Reveal — IntersectionObserver statt GSAP (pointer:coarse laedt kein GSAP)
