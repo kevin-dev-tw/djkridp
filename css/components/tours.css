@@ -1,31 +1,62 @@
-/* Tours — Setlist-Zeilen (identisch zu About / Works) */
-.tours-list {
-  @apply mt-8 border-t border-glass;
+/* Tours — Festival Flyer 陣列布局 */
+.tours-grid {
+  @apply grid gap-4 mt-8;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
 
-.tour-row {
-  @apply grid gap-8 py-6 px-4 border-b border-glass rounded-sm items-baseline;
-  grid-template-columns: 100px 1fr auto;
-  transition: background-color var(--transition-fast);
+.tour-card {
+  @apply p-6 border border-glass rounded-lg flex flex-col justify-between relative overflow-hidden;
+  background: var(--surface);
+  min-height: 160px;
+  container-type: inline-size;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
-.tour-row:hover {
-  @apply bg-surface-2;
+.tour-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-acid);
+  box-shadow: 0 12px 30px rgba(139, 92, 246, 0.2);
+  background: var(--surface-container);
 }
 
-.tour-row:hover .tour-country {
-  @apply text-acid;
+.tour-card-header {
+  @apply flex justify-between items-center mb-4 font-mono text-xs text-muted;
 }
 
 .tour-num {
-  @apply font-mono text-sm font-medium tracking-[0.1em] text-acid;
+  @apply text-acid font-bold tracking-wider;
+}
+
+.tour-region {
+  @apply tracking-widest text-[10px] py-0.5 px-2 rounded border border-glass;
 }
 
 .tour-country {
-  @apply m-0 text-strong text-2xl font-display font-normal uppercase tracking-[-0.01em] leading-[1.2];
+  @apply m-0 text-strong font-display font-normal uppercase tracking-[-0.02em] leading-[1.1] mb-6;
+  /* 依卡片寬度流體縮放，避免長國名（如 DEUTSCHLAND）在窄卡溢出 */
+  font-size: clamp(1.4rem, 9cqw, 1.875rem);
+  overflow-wrap: anywhere;
   transition: color var(--transition-fast);
 }
 
+.tour-card:hover .tour-country {
+  @apply text-acid;
+}
+
+.tour-card-footer {
+  @apply pt-3 border-t border-glass flex justify-between items-center font-mono text-[11px];
+}
+
+.tour-city {
+  @apply text-muted tracking-wider;
+}
+
 .tour-tag {
-  @apply font-mono text-xs tracking-[0.1em] uppercase text-muted shrink-0;
+  @apply text-acid text-[10px] tracking-widest uppercase shrink-0 font-medium;
+}
+
+@media (max-width: 640px) {
+  .tours-grid {
+    grid-template-columns: 1fr;
+  }
 }

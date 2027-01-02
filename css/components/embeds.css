@@ -3,8 +3,17 @@
 .twitch-embed-container,
 .spotify-embed-container,
 .youtube-embed-container {
-  @apply w-full mt-16 mx-auto mb-0 p-8 border border-glass rounded-lg;
-  background: var(--surface-container);
+  @apply w-full m-0 p-6 border border-glass rounded-lg;
+  background: var(--surface);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.soundcloud-embed-container:hover,
+.twitch-embed-container:hover,
+.spotify-embed-container:hover,
+.youtube-embed-container:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.15);
 }
 
 
@@ -67,81 +76,148 @@ html[data-theme="dark"] .twitch-live-orb.is-live {
   @apply hidden;
 }
 
-.twitch-schedule-list {
-  @apply list-none m-0 p-0 flex flex-col gap-1;
+/* Twitch Schedule — Bento 焦點大卡 + 三欄網格 (無水平滾動條) */
+.twitch-bento-layout {
+  @apply flex flex-col gap-6 w-full mt-8;
 }
 
-.twitch-schedule-item {
-  @apply flex items-baseline gap-4 py-2 px-4 border-t border-line rounded-sm text-sm text-onsurface;
-  margin: 0 calc(-1 * var(--spacing-md));
-  transition: background-color var(--transition-fast);
+/* 1. 上方大焦點卡 */
+.twitch-featured-card {
+  @apply p-8 border border-glass rounded-lg relative overflow-hidden;
+  background: var(--surface);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.twitch-schedule-item:last-child {
-  @apply border-b border-line;
+.twitch-featured-card::before {
+  content: "";
+  @apply absolute inset-0 opacity-20 pointer-events-none;
+  background: radial-gradient(circle at top left, rgba(139, 92, 246, 0.4), transparent 60%);
 }
 
-.twitch-schedule-item:hover {
-  @apply bg-surface-2;
+.twitch-featured-card:hover {
+  border-color: var(--color-acid);
+  box-shadow: 0 16px 40px rgba(139, 92, 246, 0.25);
 }
 
-.twitch-schedule-item:hover .twitch-schedule-time,
-.twitch-schedule-item:hover .twitch-schedule-cat,
-.twitch-schedule-item:hover .twitch-schedule-badge {
-  @apply text-onsurface;
+.twitch-featured-content {
+  @apply relative z-[1] flex flex-col gap-6;
 }
 
-.twitch-schedule-item.is-next .twitch-schedule-date,
-.twitch-schedule-item.is-next .twitch-schedule-title {
-  @apply text-acid;
+.twitch-featured-header {
+  @apply flex flex-wrap justify-between items-center gap-4 pb-4 border-b border-glass font-mono text-xs;
 }
 
-.twitch-schedule-item.is-next .twitch-schedule-title::before {
-  @apply inline-block w-[6px] h-[6px] rounded-full mr-2 align-middle;
-  content: '';
+.twitch-live-pill {
+  @apply font-mono text-[11px] font-bold tracking-widest py-1 px-3 rounded-full;
   background: var(--color-acid);
+  color: var(--on-primary);
+}
+
+.twitch-pulse-orb {
+  @apply w-2.5 h-2.5 rounded-full bg-acid;
+  box-shadow: 0 0 10px var(--color-acid);
+}
+
+.twitch-featured-date {
+  @apply text-acid font-bold tracking-wider uppercase text-sm;
+}
+
+.twitch-featured-title {
+  @apply m-0 text-3xl font-display font-bold leading-[1.2] text-strong max-w-[40ch];
+}
+
+.twitch-featured-footer {
+  @apply flex flex-wrap justify-between items-center gap-4 pt-4 border-t border-glass font-mono text-xs text-muted;
+}
+
+.twitch-featured-cat {
+  @apply tracking-wider uppercase text-xs;
+}
+
+.twitch-featured-btn {
+  @apply inline-flex items-center gap-2 py-2 px-5 rounded-full text-xs font-bold font-mono tracking-widest uppercase no-underline;
+  background: var(--color-acid);
+  color: var(--on-primary);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.twitch-featured-btn:hover {
+  opacity: 0.9;
+}
+
+/* 2. 下方三欄網格卡片 */
+.twitch-grid-upcoming {
+  @apply grid gap-6 w-full;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.twitch-upcoming-card {
+  @apply p-6 border border-glass rounded-lg flex flex-col justify-between relative overflow-hidden;
+  background: var(--surface);
+  min-height: 170px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.twitch-upcoming-card:hover {
+  border-color: var(--color-acid);
+  box-shadow: 0 12px 30px rgba(139, 92, 246, 0.2);
+  background: var(--surface-container);
+}
+
+.twitch-card-top {
+  @apply flex justify-between items-center mb-3;
 }
 
 .twitch-schedule-date {
-  @apply shrink-0 min-w-[6.5em] font-mono text-xs tracking-[0.05em] uppercase text-acid;
+  @apply font-mono text-xs font-bold tracking-wider text-acid uppercase;
 }
 
-.twitch-schedule-time {
-  @apply shrink-0 font-mono text-xs text-muted;
-  transition: color var(--transition-fast);
+.twitch-upcoming-badge {
+  @apply font-mono text-[10px] tracking-widest text-muted uppercase py-0.5 px-2 rounded border border-glass;
+}
+
+.twitch-card-middle {
+  @apply flex-1 flex flex-col justify-center mb-4;
 }
 
 .twitch-schedule-title {
-  @apply min-w-0 overflow-hidden whitespace-nowrap;
-  text-overflow: ellipsis;
+  @apply m-0 text-base font-bold text-strong leading-[1.3] mb-1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .twitch-schedule-cat {
-  @apply text-muted text-xs;
-  transition: color var(--transition-fast);
+  @apply font-mono text-xs text-muted tracking-wide;
 }
 
-.twitch-schedule-item.is-canceled .twitch-schedule-title {
-  @apply opacity-50 line-through;
+.twitch-card-bottom {
+  @apply pt-3 border-t border-glass flex justify-between items-center font-mono text-xs text-muted;
 }
 
-.twitch-schedule-badge {
-  @apply shrink-0 font-mono text-xs tracking-[0.1em] uppercase text-muted;
-  transition: color var(--transition-fast);
+.twitch-schedule-time {
+  @apply tracking-wider;
+}
+
+.twitch-card-live-dot {
+  @apply w-2 h-2 rounded-full;
+  background: var(--color-acid);
+}
+
+.twitch-featured-card.is-canceled,
+.twitch-upcoming-card.is-canceled {
+  @apply opacity-50;
+}
+
+.twitch-featured-card.is-canceled .twitch-featured-title,
+.twitch-upcoming-card.is-canceled .twitch-schedule-title {
+  @apply line-through;
 }
 
 .twitch-schedule-vacation {
-  @apply text-sm text-muted py-1 px-0;
-}
-
-@media (max-width: 640px) {
-  .twitch-schedule-item {
-  @apply flex-wrap;
-  gap: var(--spacing-xs) var(--spacing-sm);
-}
-  .twitch-schedule-date {
-  @apply min-w-0;
-}
+  @apply text-sm text-muted py-3 px-6 border border-glass rounded-lg flex items-center font-mono;
+  background: var(--surface);
 }
 
 .soundcloud-album-link {
@@ -195,19 +271,32 @@ html[data-theme="dark"] .twitch-live-orb.is-live {
   border: 0;
 }
 
-/* YouTube: デスクトップは2列並列、モバイルは従来通り縦積み */
-.youtube-grid {
-  @apply block;
+/* YouTube: Featured 主副階梯排版 */
+.youtube-featured-layout {
+  @apply flex flex-col gap-6 w-full;
 }
 
-@media (min-width: 769px) {
-  .youtube-grid {
-    @apply grid grid-cols-2 gap-x-6 items-start mt-16;
-  }
+.youtube-embed-container.is-featured {
+  border-color: rgba(139, 92, 246, 0.4);
+  background: linear-gradient(180deg, var(--surface-container) 0%, rgba(139, 92, 246, 0.08) 100%);
+  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.15);
+}
 
-  .youtube-grid .youtube-embed-container {
-    @apply mt-0;
-  }
+.youtube-embed-container.is-secondary {
+  opacity: 0.92;
+}
+
+.youtube-header-row {
+  @apply flex justify-between items-baseline mb-4 pb-3 border-b border-glass;
+}
+
+.youtube-header-row h2 {
+  @apply m-0 p-0 border-b-0 font-mono text-xs font-bold tracking-[0.1em] uppercase text-onsurface text-left;
+}
+
+.youtube-type-tag {
+  @apply py-0.5 px-2 rounded border border-glass shrink-0;
+  background: rgba(139, 92, 246, 0.1);
 }
 
 /* YouTube Click-to-Load Facade */

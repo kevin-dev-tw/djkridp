@@ -1,3 +1,17 @@
+/* 閱讀進度條（貼齊導覽列頂緣，避免與底部紫色髮絲線同色混在一起） */
+.scroll-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--color-acid);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left;
+  z-index: 1001;
+  pointer-events: none;
+}
+
 .header {
   @apply bg-midnight fixed top-[var(--announcement-height)] left-0 right-0 z-[1000] py-4 px-0 border-b border-glass;
   padding-top: calc(1rem + env(safe-area-inset-top));
@@ -5,12 +19,7 @@
 }
 
 .header::after {
-  @apply absolute left-0 w-full h-[2px];
-  content: "";
-  top: 0;
-  background: var(--color-acid);
-  transform: scaleX(var(--scroll-progress, 0));
-  transform-origin: left;
+  display: none;
 }
 
 .header-content {
@@ -19,8 +28,8 @@
 
 @media (min-width: 769px) {
   .header-content {
-  @apply justify-between;
-}
+    gap: 2rem;
+  }
 }
 
 .logo {
@@ -32,7 +41,8 @@
 
 @media (min-width: 769px) {
   .logo {
-  margin-right: auto;
+  margin-right: 0;
+  color: var(--on-surface);
 }
 }
 
@@ -44,6 +54,7 @@
 @media (min-width: 769px) {
   .nav {
   @apply ml-0 mr-0;
+  margin: 0;
 }
 }
 
@@ -227,7 +238,7 @@
 }
 
 .nav-lang-btn.active {
-  @apply text-midnight;
+  color: var(--on-primary) !important;
 }
 
 /* 桌面版：收緊到 header 高度 */
@@ -246,6 +257,71 @@
 
 .nav-lang.lang-en .nav-lang-indicator {
   transform: translateX(calc(100% + 2px));
+}
+
+/* 桌面版：語言切換器調整為 Ultraviolet 風格 */
+@media (min-width: 769px) {
+  .nav-lang {
+    border-color: var(--color-acid);
+  }
+
+  .nav-lang-indicator {
+    background: var(--color-acid);
+  }
+
+  .nav-lang-btn.active {
+    color: var(--on-primary) !important;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+}
+
+/* 平板版響應式斷點 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .nav-link {
+    font-size: 0.7rem;
+  }
+}
+
+/* 主題切換相容性 */
+html[data-theme="dark"] .header,
+:root:not([data-theme="light"]) .header {
+  background: var(--midnight-base);
+}
+
+html[data-theme="light"] .header {
+  background: #FFFFFF;
+}
+
+html[data-theme="light"] .nav-link {
+  color: #1E1B4B;
+  opacity: 0.95;
+}
+
+html[data-theme="light"] .nav-link:hover,
+html[data-theme="light"] .nav-link.is-active {
+  color: var(--color-acid) !important;
+  opacity: 1;
+}
+
+/* 深色模式導覽連結對比優化 */
+html[data-theme="dark"] .nav-link,
+:root:not([data-theme="light"]) .nav-link {
+  color: var(--on-surface);
+}
+
+html[data-theme="dark"] .nav-link:hover,
+html[data-theme="dark"] .nav-link.is-active {
+  color: var(--color-acid-light) !important;
 }
 
 .sr-only {

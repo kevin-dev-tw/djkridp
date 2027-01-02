@@ -1,7 +1,7 @@
 /**
  * Strands — WebGL2 Ambient Light Sphere for AI Button
  * Ported from React Bits <Strands /> to Vanilla JS
- * Uses DJKridP brand Hazard Amber palette
+ * Uses DJKridP brand Ultraviolet palette
  */
 (function() {
   'use strict';
@@ -9,26 +9,26 @@
   const MAX_COLORS = 8;
   const ROLES = 7;
 
-  // DJKridP Hazard-Amber-Markenpalette über 7 Rollen (Dark / Acid Poster)
+  // DJKridP Ultraviolet-Palette über 7 Rollen (Dark / Violet Night)
   const AMBER_PALETTE = [
-    '#FFA24C', // Oberkante der Wölbung
-    '#FFB13D', // helles Hazard-Amber
-    '#E09320', // tiefes Amber
-    '#FFF5E6', // warmer Weißkern
-    '#FFC970', // helles Amber
-    '#E09320', // tiefes Amber
-    '#995500'  // dunkle Amber-Basis
+    '#C4B5FD', // helle Violett-Oberkante
+    '#A78BFA', // helles Ultraviolet
+    '#7C3AED', // tiefes Violett
+    '#EDE9FE', // warmer Weißkern
+    '#8B5CF6', // Ultraviolet-Primary
+    '#6D28D9', // tiefes Violett
+    '#4C1D95'  // dunkle Violett-Basis
   ];
 
-  // Riso-Fluor-Orange-Palette für Riso-Light-Modus (Hell / Risograph)
+  // Ultraviolet-Lavendel-Palette für Light-Modus (Hell / Lilac Paper)
   const RISO_PALETTE = [
-    '#FF7A47', // Oberkante
-    '#FF4D00', // leuchtendes Riso-Fluor-Orange
-    '#D93800', // tiefes Zinnoberrot
-    '#FFF5EE', // warmer Weißkern
-    '#FFA07A', // helles Riso-Orange
-    '#C93B00', // tiefes Zinnoberrot
-    '#802000'  // dunkle Riso-Tintenbasis
+    '#A78BFA', // Oberkante
+    '#7C3AED', // leuchtendes Ultraviolet
+    '#5B21B6', // tiefes Indigo
+    '#F5F3FF', // warmer Weißkern
+    '#8B5CF6', // helles Ultraviolet
+    '#4C1D95', // tiefes Indigo
+    '#3B0E8F'  // dunkle Violett-Tintenbasis
   ];
 
   // Dezember-Edition: Christmas Lights (Dark) & Holiday Riso (Light)

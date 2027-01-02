@@ -2,7 +2,7 @@
 // strands.js stellt window.initStrands / ensureHeaderOrb / pauseHeaderOrb bereit.
 import './strands.js';
 
-const getThemePalette = () => window.getStrandsThemePalette?.() || ['#FFA24C', '#FFB13D', '#E09320', '#FFF5E6', '#FFC970', '#E09320', '#995500'];
+const getThemePalette = () => window.getStrandsThemePalette?.() || ['#C4B5FD', '#A78BFA', '#7C3AED', '#EDE9FE', '#8B5CF6', '#6D28D9', '#4C1D95'];
 
 let started = false;
 

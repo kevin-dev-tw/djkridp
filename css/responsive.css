@@ -15,7 +15,7 @@
   @apply relative z-[2];
 }
 
-  /* 行動版：桌面 .nav 隱藏，改用底部 Bottom-Sheet 選單 */
+  /* 行動版：桌面 .nav 隱藏，改用全螢幕 Overlay 選單 */
   .nav {
   @apply hidden;
 }
@@ -68,40 +68,39 @@
   @apply pt-[15px];
 }
   
-  .tour-row {
-  @apply gap-y-1 gap-x-4 py-5 px-4;
-  grid-template-columns: 1fr auto;
-}
+  .tour-card {
+    @apply p-4;
+    min-height: 140px;
+  }
 
   .tour-country {
-  @apply text-xl;
-  grid-column: 1 / -1;
-}
-
-  .tour-tag {
-  @apply text-[10px];
-}
+    @apply text-2xl;
+  }
 
   .soundcloud-embed-container,
   .twitch-embed-container,
   .spotify-embed-container,
   .youtube-embed-container {
-  @apply p-2 mt-12;
-}
+    @apply p-4 mt-8;
+  }
 }
 
 @media (min-width: 769px) {
   .header-content {
-  @apply justify-between m-0 py-0 px-6 gap-8;
+  justify-content: space-between;
   max-width: none;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: 1.5rem;
+  gap: 1.75rem !important;
 }
 
   .logo {
-  @apply mr-0;
+  @apply mr-0 shrink-0 text-xl;
 }
 
   .nav {
-  @apply ml-0 mr-0 self-stretch;
+  @apply ml-0 mr-0;
   display: flex !important;
   position: static !important;
   max-height: none !important;
@@ -113,28 +112,33 @@
 }
 
   .nav-list {
-  @apply h-full;
+  display: flex !important;
   flex-direction: row !important;
-  gap: var(--spacing-lg) !important;
+  align-items: center !important;
+  gap: 1.25rem !important;
   padding: 0 !important;
+  margin: 0 !important;
 }
 
   .nav-list > li {
-  @apply flex h-full;
+  @apply flex items-center;
 }
 
   .nav-link {
-  @apply items-center h-full;
+  @apply items-center;
   display: flex !important;
   text-align: center !important;
-  padding: 0 !important;
+  padding: 0.25rem 0 !important;
   border-bottom: none;
+  white-space: nowrap;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.08em !important;
 }
 
   .nav-link::after {
-  @apply absolute left-0 right-0 h-[3px] rounded-full;
+  @apply absolute left-0 right-0 h-[2px] rounded-full;
   content: "";
-  bottom: calc(-1 * var(--spacing-md));
+  bottom: -4px;
   background: var(--color-acid);
   transform: scaleX(0);
   transform-origin: center;
@@ -146,8 +150,18 @@
   transform: scaleX(1);
 }
 
-  .nav-link.is-active {
-  @apply text-onsurface;
+  .nav-link {
+  /* 導覽連結樣式 - Ultraviolet 風格 */
+  color: var(--on-surface);
+  opacity: 0.9;
+  font-weight: 600 !important;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--color-acid) !important;
+  opacity: 1;
 }
 
   .nav-link svg {

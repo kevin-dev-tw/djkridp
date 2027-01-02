@@ -99,8 +99,10 @@ export function initScenes(root: HTMLElement) {
     // 4. Setlist-Listen — ScrollTrigger.batch-Stapel-Reveal
     [
       '.bio-list .bio-row',
+      '.bio-dossier-card',
       '.tours-list .tour-row',
-      '.works-list .work-row',
+      '.tour-card',
+      '.works-cards-grid .work-card',
       '.contact-links .contact-group-label, .contact-links .contact-link:not(.disabled)'
     ].forEach(sel => {
       const items = gsap.utils.toArray<HTMLElement>(sel);
@@ -121,21 +123,18 @@ export function initScenes(root: HTMLElement) {
     const aboutImg = root.querySelector<HTMLElement>('.about-image');
     if (aboutImg) gsap.set(aboutImg, { clipPath: 'inset(0% 0% 0% 0%)' });
 
-    // 5. Media-Embeds — Parallax-Drift (Scrub)
-    root.querySelectorAll<HTMLElement>('.spotify-embed-container, .soundcloud-embed-container, .youtube-embed-container, .twitch-embed-container')
-      .forEach(el => {
-        gsap.fromTo(el, { y: 50 }, {
-          y: -50, ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1 }
-        });
-      });
+    // 5. Media-Embeds — Parallax-Drift entfernt:
+    // Scrub-Transform auf schwergewichtigen iframe-Containern (Spotify, SoundCloud,
+    // Twitch, YouTube) erzwingt pro Scroll-Frame ein Re-Compositing der Embeds = Jank.
 
     // 6. Header-Fortschrittslinie — reagiert live auf den Scroll-Fortschritt
-    const header = document.querySelector<HTMLElement>('.header');
-    if (header) {
+    const progressTargets = root.querySelectorAll<HTMLElement>('.header, .scroll-progress-bar');
+    if (progressTargets.length) {
       ScrollTrigger.create({
         start: 0, end: 'max',
-        onUpdate: self => header.style.setProperty('--scroll-progress', String(self.progress))
+        onUpdate: self => {
+          progressTargets.forEach(el => el.style.setProperty('--scroll-progress', String(self.progress)));
+        }
       });
     }
 

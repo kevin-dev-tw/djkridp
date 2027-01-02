@@ -81,7 +81,7 @@ test('API handlers enforce HTTP methods and expose fetchSchedule', async () => {
   assert.equal(resSchedule.statusCode, 405);
 });
 
-test('Theme switching works and Acid Poster tokens are present', () => {
+test('Theme switching works and Ultraviolet tokens are present', () => {
   const html = readText('index.html');
   assert.match(html, /data-theme/);
 

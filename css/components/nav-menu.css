@@ -1,0 +1,214 @@
+/* Mobiler Vollbild-Overlay für die Navigation — nur <=768px sichtbar.
+   Natives <dialog>: Top-Layer, Esc-Schließen und Fokus-Rückgabe sind eingebaut. */
+html.sheet-open {
+  overflow: hidden;
+}
+
+/* Menü geöffnet: KI-Orb komplett ausblenden (liegt unter dem Dialog) */
+html.sheet-open .ai-chat-button,
+html.sheet-open .ai-chat-container {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.sheet-open .ai-chat-button {
+  transform: scale(0.5);
+}
+
+.nav-sheet-trigger,
+.nav-menu-trigger-group {
+  @apply hidden;
+}
+
+@media (max-width: 768px) {
+  /* 行動版：主題切換與語系膠囊移入全螢幕選單，導覽列只留 Logo + 選單鈕 */
+  .header-actions {
+    @apply hidden;
+  }
+
+  .nav-menu-trigger-group {
+    @apply flex items-center gap-3;
+  }
+
+  .nav-sheet-trigger-label {
+    @apply font-mono text-[11px] font-medium tracking-[0.14em] uppercase leading-none text-muted bg-transparent border-0 p-0 cursor-pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-sheet-trigger {
+    @apply flex items-center justify-center w-11 h-11 bg-transparent border border-line rounded-full text-onsurface cursor-pointer;
+    transition: background-color var(--transition-fast), transform var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-sheet-trigger:hover {
+    @apply text-acid border-acid;
+  }
+
+  .nav-sheet-trigger:active {
+    transform: scale(0.92);
+  }
+
+  .nav-sheet-trigger svg {
+    @apply w-5 h-5 block;
+  }
+
+  /* UA-Dialogstile zurücksetzen, damit das Menü den Viewport füllt */
+  dialog.nav-menu {
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--midnight-base);
+    color: var(--on-surface);
+  }
+
+  dialog.nav-menu::backdrop {
+    background: color-mix(in srgb, var(--midnight-base) 62%, transparent);
+    backdrop-filter: blur(6px);
+    overscroll-behavior: contain;
+    overflow: hidden;
+  }
+
+  dialog.nav-menu:modal {
+    overscroll-behavior: contain;
+  }
+
+  /* display nur im geöffneten Zustand setzen, sonst bleibt der Dialog immer sichtbar */
+  dialog.nav-menu[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  dialog.nav-menu[open].open {
+    opacity: 1;
+  }
+
+  /* 關閉：整體快速淡出，不反向播放逐行動畫（避免中段被切斷的頓挫） */
+  dialog.nav-menu[open].closing {
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+
+  .nav-menu-head {
+    @apply flex items-center justify-between;
+    padding: calc(1.25rem + env(safe-area-inset-top)) 1.5rem 0;
+  }
+
+  .nav-menu-kicker {
+    @apply font-mono text-[11px] font-medium tracking-[0.22em] uppercase text-muted;
+  }
+
+  .nav-menu-close {
+    @apply flex items-center justify-center w-11 h-11 p-0 bg-transparent border border-line rounded-full text-onsurface cursor-pointer;
+    transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-menu-close:hover {
+    @apply text-acid border-acid;
+  }
+
+  .nav-menu-close svg {
+    @apply w-5 h-5 block;
+  }
+
+  .nav-menu-list {
+    @apply flex-1 flex items-center px-6 overflow-y-auto;
+    overscroll-behavior: contain;
+  }
+
+  .nav-menu-list ul {
+    @apply list-none m-0 p-0 w-full;
+  }
+
+  .nav-menu-link {
+    @apply flex items-baseline gap-5 no-underline text-onsurface py-2;
+    font-family: var(--font-family-display);
+    font-size: clamp(2.5rem, 12vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    transition: color var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-menu-link:hover,
+  .nav-menu-link.is-active {
+    color: var(--color-acid);
+  }
+
+  /* Zeilen steigen einzeln aus einer Overflow-Maske auf — gleiche Technik wie der Hero-Titel */
+  .nav-menu-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+
+  .nav-menu-label {
+    display: inline-block;
+    transform: translateY(110%);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-menu-index {
+    font-family: var(--font-family-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-acid);
+    transform: translateY(-0.5em);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  /* Stagger nur beim Öffnen — Schließen blendet alle Zeilen gleichzeitig aus */
+  dialog.nav-menu.open .nav-menu-label {
+    transform: none;
+    transition-delay: calc(var(--i) * 55ms + 140ms);
+  }
+
+  dialog.nav-menu.open .nav-menu-index {
+    opacity: 1;
+    transition-delay: calc(var(--i) * 55ms + 140ms);
+  }
+
+  .nav-menu-foot {
+    @apply flex items-center gap-4 border-t border-line;
+    padding: 1rem 1.5rem calc(1.25rem + env(safe-area-inset-bottom));
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  dialog.nav-menu.open .nav-menu-foot {
+    opacity: 1;
+    transform: none;
+    transition-delay: 480ms;
+  }
+
+  .nav-menu-foot .nav-lang {
+    @apply ml-0;
+  }
+
+  .nav-menu-meta {
+    @apply ml-auto font-mono text-[10px] tracking-[0.2em] uppercase text-muted whitespace-nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog.nav-menu[open],
+    .nav-menu-label,
+    .nav-menu-index,
+    .nav-menu-foot {
+      transition: none;
+    }
+  }
+}

@@ -1,5 +1,5 @@
 // GlowCursor — Vanilla-JS-Port (React Bits) für DJKridP
-// Marke: Hazard Amber (#FFB13D) abkühlend zu tiefem Amber (#E09320)
+// Marke: Ultraviolet (#8B5CF6) abkühlend zu tiefem Violett (#6D28D9)
 // Nur Desktop pointer:fine; auf Touch-Geräten und bei reduced motion übersprungen.
 
 (function () {
@@ -302,14 +302,14 @@ void main() {
 
   const settingsRef = {
     current: {
-      color: '#FFB13D',
-      secondaryColor: '#E09320',
-      intensity: 1.1,
-      trailWidth: 3,
-      linger: 1.2,
-      glow: 1.1,
-      hotspot: 0.8,
-      followSpeed: 0.6,
+      color: '#8B5CF6',
+      secondaryColor: '#6D28D9',
+      intensity: 1.4,
+      trailWidth: 4.5,
+      linger: 1.6,
+      glow: 1.8,
+      hotspot: 0.9,
+      followSpeed: 0.55,
       grain: 0,
       clickBurst: false,
       quality: 'medium',
@@ -326,12 +326,12 @@ void main() {
     const s = settingsRef.current;
     if (isLight) {
       s.theme = 'light';
-      s.color = isXmas ? '#15803D' : '#FF4D00';
-      s.secondaryColor = isXmas ? '#166534' : '#C93B00';
+      s.color = isXmas ? '#15803D' : '#7C3AED';
+      s.secondaryColor = isXmas ? '#166534' : '#5B21B6';
     } else {
       s.theme = 'dark';
-      s.color = isXmas ? '#DC2626' : '#FFB13D';
-      s.secondaryColor = isXmas ? '#B91C1C' : '#E09320';
+      s.color = isXmas ? '#DC2626' : '#8B5CF6';
+      s.secondaryColor = isXmas ? '#B91C1C' : '#6D28D9';
     }
   };
 

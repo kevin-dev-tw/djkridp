@@ -440,8 +440,7 @@
 }
 
 .ai-chat-input {
-  @apply flex-1 min-w-0 min-h-[44px] max-h-[180px] overflow-hidden py-[11px] pl-[16px] pr-[6px] rounded-sm text-[15px] leading-[1.35] bg-transparent align-middle;
-  color: var(--color-acid);
+  @apply flex-1 min-w-0 min-h-[44px] max-h-[180px] overflow-hidden py-[11px] pl-[16px] pr-[6px] rounded-sm text-[15px] leading-[1.35] bg-transparent align-middle text-onsurface;
   field-sizing: content;
   resize: none;
   border: none;
@@ -450,10 +449,6 @@
   box-sizing: border-box;
   touch-action: manipulation;
   -webkit-touch-callout: none;
-}
-
-html[data-theme="light"] .ai-chat-input {
-  color: var(--on-surface);
 }
 
 .ai-chat-input::-webkit-scrollbar {

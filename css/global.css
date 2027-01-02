@@ -27,13 +27,15 @@ body {
   transition: background-color var(--transition-base), color var(--transition-base);
 }
 
-/* Eigene Textauswahl */
+/* Eigene Textauswahl (高對比選取背景與文字) */
 ::selection {
-  @apply bg-acid text-onprimary;
+  background-color: var(--color-acid);
+  color: #FFFFFF !important;
 }
 
 ::-moz-selection {
-  @apply bg-acid text-onprimary;
+  background-color: var(--color-acid);
+  color: #FFFFFF !important;
 }
 
 #home {
@@ -157,7 +159,7 @@ button {
   @apply overflow-visible w-full;
 }
 
-/* GlowCursor — Amber-Lichtspur für Desktop */
+/* GlowCursor — Lichtspur für Desktop */
 .glow-cursor {
   @apply fixed z-[500] overflow-hidden pointer-events-none;
   inset: 0;

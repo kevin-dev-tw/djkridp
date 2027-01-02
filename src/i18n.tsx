@@ -21,8 +21,8 @@ export const I18N = {
     'nav.menu': 'Menü',
     'nav.close': 'Schließen',
     'theme.toggle': 'Farbschema umschalten (Dunkel / Hell)',
-    'theme.modeDark': 'Acid Poster (Dunkel)',
-    'theme.modeLight': 'Riso Print (Hell)',
+    'theme.modeDark': 'Ultraviolet (Dunkel)',
+    'theme.modeLight': 'Lilac Paper (Hell)',
 
     'hero.subtitle': 'Multi-Genre DJ und ehemaliges Mitglied von Future Breeze aus Osnabrück (Deutschland)',
     'hero.scrollHint': 'Scroll',
@@ -121,8 +121,8 @@ export const I18N = {
     'nav.menu': 'Menu',
     'nav.close': 'Close',
     'theme.toggle': 'Toggle color scheme (Dark / Light)',
-    'theme.modeDark': 'Acid Poster (Dark)',
-    'theme.modeLight': 'Riso Print (Light)',
+    'theme.modeDark': 'Ultraviolet (Dark)',
+    'theme.modeLight': 'Lilac Paper (Light)',
 
     'hero.subtitle': 'Multi-genre DJ and former member of Future Breeze from Osnabrück, Germany',
     'hero.scrollHint': 'Scroll',

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, type ReactNode, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { useState, useEffect, useRef, useCallback, type ReactNode, type MouseEvent as ReactMouseEvent, type SyntheticEvent, type CSSProperties } from 'react';
 import { useLang, type Lang, type TranslationKey } from '../i18n';
 
 type Theme = 'dark' | 'light';
@@ -85,58 +85,47 @@ export default function Header() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [sheetOpen, setSheetOpen] = useState(false);
 
-  // Bottom-Sheet: html-Klasse für Scroll-Lock, Esc schliesst
+  // Vollbild-Menü: html-Klasse für Scroll-Lock & Orb-Ausblendung
   useEffect(() => {
     document.documentElement.classList.toggle('sheet-open', sheetOpen);
-    if (!sheetOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSheetOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
   }, [sheetOpen]);
 
-  // Bottom-Sheet: Ziehen an Griff/Titel schliesst das Sheet (.follow-finger + threshold)
-  const sheetRef = useRef<HTMLDivElement>(null);
-  const sheetDrag = useRef({ pid: -1, startY: 0, dy: 0, active: false });
+  // Natives <dialog>-Menü: Top-Layer, Esc & Fokus-Rückgabe übernimmt der Browser
+  const menuRef = useRef<HTMLDialogElement>(null);
+  const menuCloseRef = useRef<HTMLButtonElement>(null);
+  const menuCloseTimer = useRef<number>(0);
 
-  const onSheetPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    sheetDrag.current = { pid: e.pointerId, startY: e.clientY, dy: 0, active: false };
+  const openMenu = () => {
+    const dlg = menuRef.current;
+    if (!dlg) return;
+    window.clearTimeout(menuCloseTimer.current);
+    dlg.classList.remove('closing');
+    if (!dlg.open) dlg.showModal();
+    setSheetOpen(true);
+    requestAnimationFrame(() => {
+      dlg.classList.add('open');
+      menuCloseRef.current?.focus({ preventScroll: true });
+    });
   };
-  const onSheetPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const d = sheetDrag.current;
-    const sheet = sheetRef.current;
-    if (e.pointerId !== d.pid || !sheet) return;
-    const dy = e.clientY - d.startY;
-    if (!d.active) {
-      if (dy < 8) return;
-      d.active = true;
-      e.currentTarget.setPointerCapture(e.pointerId);
-      sheet.style.transition = 'none';
-      const overlay = sheet.parentElement;
-      if (overlay) overlay.style.transition = 'none';
-    }
-    d.dy = Math.max(0, dy);
-    sheet.style.transform = `translateY(${d.dy}px)`;
-    const overlay = sheet.parentElement;
-    if (overlay) overlay.style.opacity = String(Math.max(0, 1 - d.dy / 320));
+
+  const closeMenu = () => {
+    const dlg = menuRef.current;
+    if (!dlg || !dlg.open) return;
+    dlg.classList.add('closing');
+    setSheetOpen(false);
+    menuCloseTimer.current = window.setTimeout(() => {
+      if (dlg.open) dlg.close();
+      dlg.classList.remove('open', 'closing');
+    }, 240);
   };
-  const onSheetPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const d = sheetDrag.current;
-    const sheet = sheetRef.current;
-    if (e.pointerId !== d.pid || !sheet) return;
-    d.pid = -1;
-    sheet.style.transition = '';
-    sheet.style.transform = '';
-    const overlay = sheet.parentElement;
-    if (overlay) {
-      overlay.style.transition = '';
-      overlay.style.opacity = '';
-    }
-    if (d.active && d.dy > 90) setSheetOpen(false);
-    d.active = false;
-    d.dy = 0;
+
+  const onMenuCancel = (e: SyntheticEvent) => {
+    e.preventDefault();
+    closeMenu();
+  };
+
+  const onMenuClick = (e: ReactMouseEvent<HTMLDialogElement>) => {
+    if (e.target === menuRef.current) closeMenu();
   };
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: light)');
@@ -241,8 +230,10 @@ export default function Header() {
   };
 
   return (
-    <header className="header" ref={headerRef}>
-      <div className="header-content">
+    <>
+      <header className="header" ref={headerRef}>
+        <div className="scroll-progress-bar" aria-hidden="true" />
+        <div className="header-content">
         <button className="logo" onClick={() => smoothScrollTo('#home')}>
           <span>DJKridP</span>
         </button>
@@ -270,54 +261,66 @@ export default function Header() {
                     onClick={() => setLang('en')}>EN</button>
           </div>
         </div>
-      </div>
-
-      {/* Mobiler Bottom-Sheet (nur <=768px sichtbar) */}
-      <button type="button" className="nav-sheet-trigger" aria-expanded={sheetOpen}
-              aria-controls="nav-sheet" aria-label={sheetOpen ? t('nav.close') : t('nav.menu')}
-              onClick={() => setSheetOpen(v => !v)}>
-        {sheetOpen ? (
-          <svg {...sheetIconProps}><path d="M6 6l12 12M18 6L6 18" /></svg>
-        ) : (
-          <svg {...sheetIconProps}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-        )}
-      </button>
-
-      <div className={`nav-sheet-overlay${sheetOpen ? ' open' : ''}`}
-           onClick={() => setSheetOpen(false)}>
-        <div className="nav-sheet" id="nav-sheet" role="dialog" aria-modal="true"
-             aria-label={t('nav.sections')} ref={sheetRef}
-             onClick={e => e.stopPropagation()}>
-          <div className="nav-sheet-head"
-               onPointerDown={onSheetPointerDown}
-               onPointerMove={onSheetPointerMove}
-               onPointerUp={onSheetPointerUp}
-               onPointerCancel={onSheetPointerUp}>
-            <span className="nav-sheet-handle" aria-hidden="true" />
-            <div className="nav-sheet-title">
-              <span>{t('nav.menu')}</span>
-              <button type="button" className="nav-sheet-close"
-                      aria-label={t('nav.close')}
-                      onClick={() => setSheetOpen(false)}>
-                <svg {...sheetIconProps}><path d="M6 6l12 12M18 6L6 18" /></svg>
-              </button>
-            </div>
-          </div>
-          <nav className="nav-sheet-grid">
-            {NAV_ITEMS.map((item, i) => (
-              <a key={item.id} href={'#' + item.id}
-                 className={`nav-sheet-link${i === activeIndex ? ' is-active' : ''}`}
-                 onClick={e => {
-                   onNavClick(e, item.id);
-                   setSheetOpen(false);
-                 }}>
-                {NAV_ICONS[item.id]}
-                <span>{t(item.key)}</span>
-              </a>
-            ))}
-          </nav>
+        {/* Mobiler Menü-Trigger (nur <=768px sichtbar) */}
+        <div className="nav-menu-trigger-group">
+          <button type="button" className="nav-sheet-trigger-label"
+                  onClick={() => (sheetOpen ? closeMenu() : openMenu())}
+                  tabIndex={-1} aria-hidden="true">
+            {sheetOpen ? t('nav.close') : t('nav.menu')}
+          </button>
+          <button type="button" className="nav-sheet-trigger" aria-expanded={sheetOpen}
+                  aria-controls="nav-menu" aria-label={sheetOpen ? t('nav.close') : t('nav.menu')}
+                  onClick={() => (sheetOpen ? closeMenu() : openMenu())}>
+            {sheetOpen ? (
+              <svg {...sheetIconProps}><path d="M6 6l12 12M18 6L6 18" /></svg>
+            ) : (
+              <svg {...sheetIconProps}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            )}
+          </button>
         </div>
       </div>
-    </header>
+
+      <dialog className="nav-menu" id="nav-menu" ref={menuRef}
+              aria-label={t('nav.sections')}
+              onCancel={onMenuCancel} onClick={onMenuClick}
+              onClose={() => setSheetOpen(false)}>
+        <div className="nav-menu-head">
+          <span className="nav-menu-kicker">{t('nav.menu')}</span>
+          <button type="button" className="nav-menu-close" ref={menuCloseRef}
+                  aria-label={t('nav.close')} onClick={closeMenu}>
+            <svg {...sheetIconProps}><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <nav className="nav-menu-list">
+          <ul>
+            {NAV_ITEMS.map((item, i) => (
+              <li key={item.id} style={{ '--i': i } as CSSProperties}>
+                <a href={'#' + item.id}
+                   className={`nav-menu-link${i === activeIndex ? ' is-active' : ''}`}
+                   onClick={e => {
+                     onNavClick(e, item.id);
+                     closeMenu();
+                   }}>
+                  <span className="nav-menu-index" aria-hidden="true">0{i + 1}</span>
+                  <span className="nav-menu-mask"><span className="nav-menu-label">{t(item.key)}</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="nav-menu-foot">
+          {renderSkyToggle('menu')}
+          <div className={`nav-lang lang-${lang}`} role="group" aria-label={t('nav.langLabel')}>
+            <span className="nav-lang-indicator" aria-hidden="true" />
+            <button className={`nav-lang-btn${lang === 'de' ? ' active' : ''}`} type="button"
+                    onClick={() => setLang('de')}>DE</button>
+            <button className={`nav-lang-btn${lang === 'en' ? ' active' : ''}`} type="button"
+                    onClick={() => setLang('en')}>EN</button>
+          </div>
+          <span className="nav-menu-meta">OSNABRÜCK, DE</span>
+        </div>
+      </dialog>
+      </header>
+    </>
   );
 }
